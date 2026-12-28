@@ -19,7 +19,8 @@ Rustdian is an independent open-source project licensed under the [Apache Licens
 
 - All contributed code must be **100% original Rust/GPUI**.
 - **Never** copy, paste, or port proprietary code from Obsidian or any source with an incompatible license.
-- Behavioral specifications in [docs/specs](docs/specs) describe target UX and visual tokens observationally; implementations must be written from scratch.
+- The specifications in [docs/specs](docs/specs) record behavior, measurements and visual tokens. They come from running Obsidian and from inspecting its installed files (its style sheet and parts of its scripts), as each one cites. Implementations are written from scratch from those specifications, without copying or porting its code.
+- Icons come from Lucide and Feather, and fonts from their open-source projects, under the licenses in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Do not add artwork of Obsidian's.
 
 ## Development workflow
 

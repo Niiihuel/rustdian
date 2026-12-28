@@ -19,7 +19,8 @@ Rustdian es un proyecto independiente open-source bajo la [licencia Apache 2.0](
 
 - Todo el código aportado debe ser **Rust / GPUI 100 % original**.
 - **Nunca** copies, pegues ni portes código propietario de Obsidian ni de fuentes con licencias incompatibles.
-- Las especificaciones de [docs/specs](docs/specs) describen el comportamiento y los tokens visuales de forma observacional; las implementaciones deben escribirse desde cero.
+- Las especificaciones de [docs/specs](docs/specs) registran comportamiento, medidas y tokens visuales. Salen de usar Obsidian y de inspeccionar sus archivos instalados (su hoja de estilos y partes de sus scripts), como cita cada una. Las implementaciones se escriben desde cero a partir de esas especificaciones, sin copiar ni portar su código.
+- Los íconos vienen de Lucide y Feather, y las fuentes de sus proyectos de código abierto, con las licencias de [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No agregues dibujos propios de Obsidian.
 
 ## Flujo de trabajo
 

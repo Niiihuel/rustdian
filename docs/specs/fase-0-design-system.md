@@ -158,7 +158,9 @@ Fórmulas de acento derivadas:
 | `--divider-width` | `1px` | Grosor estándar de divisores (`--divider-width-hover: 3px`, `--border-width: 1px`). |
 | `--status-bar-height` *(derivado)* | **No existe como variable CSS en `app.css`** | `.status-bar` define `min-height: 18px`, `padding: var(--size-4-1)` (`4px`, y `padding-inline-end: 8px`), `font-size: 12px`, borde superior `1px`, y `.status-bar-item` tiene `padding: 3px 4px; line-height: 1` (`18px` interno). Altura total efectiva: **`26px`** (`27px` incluyendo borde superior `1px`). En `AppTheme` se modela `status_bar_height = px(26.0)` con `status_bar_min_content_height = px(18.0)`. |
 
-### 4.2 Escala de Íconos (extraídos de `obsidian.asar` -> `app.js`)
+### 4.2 Escala de Íconos
+
+Los íconos que distribuye Rustdian (`assets/icons/lucide`) son dibujos de Lucide y Feather: los 268 coinciden con los de sus paquetes publicados (comprobado el 2026-12-28; ver [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)). Lo que sigue describe cómo los registra Obsidian y sirve de referencia para nombres y tamaños.
 
 En `app.js` de Obsidian 1.15.1 los íconos vectoriales se registran en dos tablas internas (`viewBox="0 0 24 24"`, `stroke="currentColor"`, `stroke-width="2"`, `stroke-linecap="round"`, `stroke-linejoin="round"`):
 - `vO` (44 íconos propios de Obsidian, ej. `vault`, `sidebar-toggle-button-icon`, `right-triangle`, `tab-frame`).
@@ -227,7 +229,7 @@ Con el foco, un botón cambia la sombra por un anillo de 3 px en `--background-m
    - Muestras de toda la paleta semántica Dark/Light con nombres de tokens y valores exactos.
    - Escala tipográfica (`--font-ui-smaller` a `--font-ui-large`, `--font-text-size` y `--font-monospace`).
    - Escala de espaciados (`--size-2-1` a `--size-4-16`), radios (`--radius-s`, `--radius-m`, `--radius-l`) y medidas del shell (`40px`, `44px`, `1px`, `26px`).
-   - Grilla de 22 íconos SVG extraídos directamente de Obsidian (`vO` + `xb`) renderizados vía `gpui::svg()`.
+   - Grilla de íconos SVG de Lucide y Feather renderizados vía `gpui::svg()`.
 
 ## Rueda del mouse (medida en Obsidian en ejecución, 2026-12-24)
 
