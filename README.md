@@ -69,7 +69,27 @@ The build embeds the fonts and icons. It links to the system's libmpv. Run `carg
 
 ## Obsidian and Rustdian
 
-On the same Linux machine, Rustdian has a larger app file and uses more shared libraries by size. Obsidian also uses a separate Electron installation.
+Measured on the same CachyOS Linux x86-64 machine (AMD Ryzen 9 270, Radeon 780M, Wayland), opening *Cielo de invierno* in disposable copies of *Atlas austral*.
+
+### Runtime (median of 5 alternating runs)
+
+| Metric | Obsidian 1.16.2 | Rustdian 0.1.0 |
+| --- | ---: | ---: |
+| Startup to ready note | 885.8 ms | 540.4 ms |
+| RAM total (PSS, full process tree) | 495.2 MiB | 127.2 MiB |
+| RAM private (full process tree) | 347.3 MiB | 126.2 MiB |
+| OS processes (idle) | 7 | 1 |
+| CPU time during startup + settle (5 s) | 2,310 ms | 420 ms |
+| CPU usage at idle (10 s, % of 1 core) | 0.7% | 1.1% |
+| GPU engine time during startup + settle (5 s) | 17.9 ms | 180.7 ms |
+| GPU engine usage at idle (10 s) | 0.1% | 0.3% |
+| GPU resident memory (VRAM + GTT) | 157.3 MiB | 188.0 MiB |
+
+Rustdian runs as a single process with roughly a quarter of Obsidian's total RAM and less startup CPU work. Because GPUI draws the full UI and atlases through Vulkan, Rustdian uses more GPU engine time during startup and keeps more resident GTT memory. Both apps stay near 1% of one CPU core and under 0.5% GPU engine time while idle.
+
+### Disk footprint
+
+Rustdian has a larger app file and uses more shared libraries by size. Obsidian also uses a separate Electron installation.
 
 | Logical file size | Obsidian 1.16.2 | Rustdian 0.1.0 |
 | --- | ---: | ---: |
@@ -78,9 +98,7 @@ On the same Linux machine, Rustdian has a larger app file and uses more shared l
 | Additional linked libraries | 109.54 MiB | 243.51 MiB |
 | **App, runtime and linked libraries** | **472.11 MiB** | **293.51 MiB** |
 
-Shared files can already be installed. These numbers measure file sizes on one system. They do not predict extra space on another machine, memory use or launch speed.
-
-**Behavioral checks** use an earlier Obsidian 1.15.1 reference. Rustdian matched **588 of 588** recorded Bases formula results. Both apps counted 24 words, 151 characters, five properties and one backlink on the same test note. The [measurements and screenshots](docs/parity/README.md) include the commands, inputs and limitations.
+Shared files can already be installed, so disk totals do not predict incremental space on another machine. **Behavioral checks** use an earlier Obsidian 1.15.1 reference: Rustdian matched **588 of 588** recorded Bases formula results, and both apps counted 24 words, 151 characters, five properties and one backlink on the same test note. The [measurements and screenshots](docs/parity/README.md) include the full min–max ranges, commands, inputs and limitations.
 
 ### Current limits
 

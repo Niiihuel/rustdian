@@ -69,7 +69,27 @@ El binario incluye las fuentes y los íconos. Para el reproductor usa la libmpv 
 
 ## Obsidian y Rustdian
 
-En el mismo equipo con Linux, Rustdian tiene un archivo de aplicación más grande y sus bibliotecas enlazadas ocupan más espacio. Obsidian también necesita una instalación separada de Electron.
+Medido en el mismo equipo con CachyOS Linux x86-64 (AMD Ryzen 9 270, Radeon 780M, Wayland), abriendo *Cielo de invierno* sobre copias desechables de *Atlas austral*.
+
+### Rendimiento en ejecución (mediana de 5 corridas alternadas)
+
+| Métrica | Obsidian 1.16.2 | Rustdian 0.1.0 |
+| --- | ---: | ---: |
+| Arranque hasta nota lista | 885,8 ms | 540,4 ms |
+| RAM total (PSS, árbol de procesos) | 495,2 MiB | 127,2 MiB |
+| RAM privada (árbol de procesos) | 347,3 MiB | 126,2 MiB |
+| Procesos del sistema (en reposo) | 7 | 1 |
+| Tiempo de CPU en arranque + estabilización (5 s) | 2.310 ms | 420 ms |
+| Uso de CPU en reposo (10 s, % de 1 núcleo) | 0,7 % | 1,1 % |
+| Tiempo de GPU en arranque + estabilización (5 s) | 17,9 ms | 180,7 ms |
+| Uso de GPU en reposo (10 s) | 0,1 % | 0,3 % |
+| Memoria residente en GPU (VRAM + GTT) | 157,3 MiB | 188,0 MiB |
+
+Rustdian corre en un solo proceso con aproximadamente una cuarta parte de la RAM total de Obsidian y menos trabajo de CPU al arrancar. Como GPUI dibuja toda la interfaz y sus atlas por Vulkan, Rustdian usa más tiempo de motor GPU al iniciar y mantiene más memoria GTT residente. En reposo, ambas aplicaciones rondan el 1 % de un núcleo de CPU y menos del 0,5 % de GPU.
+
+### Tamaño en disco
+
+Rustdian tiene un archivo de aplicación más grande y sus bibliotecas enlazadas ocupan más espacio. Obsidian también necesita una instalación separada de Electron.
 
 | Tamaño lógico de los archivos | Obsidian 1.16.2 | Rustdian 0.1.0 |
 | --- | ---: | ---: |
@@ -78,9 +98,7 @@ En el mismo equipo con Linux, Rustdian tiene un archivo de aplicación más gran
 | Bibliotecas enlazadas adicionales | 109,54 MiB | 243,51 MiB |
 | **Aplicación, entorno y bibliotecas** | **472,11 MiB** | **293,51 MiB** |
 
-Algunos archivos compartidos pueden estar instalados de antemano. Las cifras miden el tamaño de archivos en este equipo. No indican espacio adicional en otra máquina, uso de RAM ni tiempo de arranque.
-
-**Las pruebas de comportamiento** usan una referencia anterior de Obsidian 1.15.1. Rustdian coincidió en los **588 resultados** registrados de fórmulas de Bases. Ambas aplicaciones contaron 24 palabras, 151 caracteres, cinco propiedades y un enlace entrante en la misma nota. Las [mediciones y capturas](docs/parity/README.md) incluyen los comandos, los datos de prueba y sus límites.
+Algunos archivos compartidos pueden estar instalados de antemano, por lo que estos totales no predicen el espacio adicional en otra máquina. **Las pruebas de comportamiento** usan una referencia anterior de Obsidian 1.15.1: Rustdian coincidió en los **588 resultados** registrados de fórmulas de Bases, y ambas aplicaciones contaron 24 palabras, 151 caracteres, cinco propiedades y un enlace entrante en la misma nota. Las [mediciones y capturas](docs/parity/README.md) incluyen los rangos mínimo–máximo, comandos, datos de prueba y sus límites.
 
 ### Límites actuales
 

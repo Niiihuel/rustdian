@@ -1,6 +1,44 @@
 # Comparing Rustdian and Obsidian
 
-These checks answer two questions. How many bytes are in each program and its linked libraries? What does each program report for the same notes? The two comparisons have different reference versions.
+These checks answer three questions. How fast does each app start and how much RAM, CPU and GPU does it use? How many bytes are in each program and its linked libraries? What does each program report for the same notes? The runtime and disk checks use Obsidian 1.16.2; the archived behavioral checks use Obsidian 1.15.1.
+
+## Runtime performance (startup, RAM, CPU and GPU)
+
+Measured on 28 December 2026 on CachyOS Linux x86-64 (kernel `7.3.7-2-cachyos`), AMD Ryzen 9 270 (16 threads), AMD Radeon 780M integrated GPU (`amdgpu`, PCI `0000:65:00.0`, `DRI_PRIME=0`), Wayland session. Both apps opened *Cielo de invierno.md* (with its embedded 3 MB PNG panorama) in disposable copies of [Atlas austral](../../examples/Atlas%20austral) in dark mode, using isolated config/profile/cache directories.
+
+Each app ran one untimed warm-up launch to initialize its profile, saved workspace and GPU shader cache, followed by **five timed alternating runs** (`Rustdian`, `Obsidian`, `Obsidian`, `Rustdian`, …). Each run waited 5 s after spawn to settle and then observed a 10 s idle window with no interaction.
+
+| Metric (median and min–max across 5 runs) | Obsidian 1.16.2 | Rustdian 0.1.0 |
+| --- | ---: | ---: |
+| Startup to ready note | 885.8 ms (831.7–1,161.1) | 540.4 ms (245.2–983.0) |
+| RAM total PSS (full process tree) | 495.2 MiB (494.6–500.6) | 127.2 MiB (65.4–130.7) |
+| RAM private (full process tree) | 347.3 MiB (345.8–352.5) | 126.2 MiB (60.0–129.7) |
+| OS processes (idle) | 7 (7–7) | 1 (1–1) |
+| CPU time startup + settle (0–5 s) | 2,310 ms (1,900–2,540) | 420 ms (320–580) |
+| CPU usage at idle (5–15 s, % of 1 core) | 0.7% (0.3–1.8) | 1.1% (0.7–1.6) |
+| GPU engine time startup + settle (0–5 s) | 17.9 ms (14.2–22.6) | 180.7 ms (166.7–501.5) |
+| GPU engine usage at idle (5–15 s) | 0.1% (0.0–0.3) | 0.3% (0.3–3.3) |
+| GPU resident VRAM | 30.2 MiB (18.2–34.7) | 25.5 MiB (16.8–35.5) |
+| GPU resident GTT | 128.8 MiB (103.1–153.8) | 162.5 MiB (152.6–171.3) |
+| **GPU resident total (VRAM + GTT)** | **157.3 MiB** (133.2–184.0) | **188.0 MiB** (188.0–188.1) |
+
+### Measurement method and limits
+
+The [runtime benchmark program](../../tools/parity/bench.rs) collects kernel counters across the **entire process tree** rooted at each launched binary:
+
+- **Startup readiness**: Rustdian is launched with `--control` and polled over its local Unix socket until `state` confirms *Cielo de invierno.md* is open. Obsidian is launched with `--ozone-platform=wayland --remote-debugging-port=<port>` and polled over localhost CDP until `app.workspace.layoutReady` is true and `getActiveFile()` returns *Cielo de invierno.md*. Both local control channels add minor overhead and are not strictly identical readiness gates (for example, they do not measure compositor frame scanout).
+- **RAM**: summed from `/proc/<pid>/smaps_rollup` (`Pss` and `Private_Clean + Private_Dirty`) across every process in the tree at `t = 15 s`. Using PSS avoids double-counting pages shared across Electron's 7 processes.
+- **CPU**: summed from `/proc/<pid>/stat` (`utime + stime`, plus root `cutime + cstime` for exited children). Idle percentage is `(cpu_15s - cpu_5s) / wall_secs × 100%`, where `100%` equals one full logical CPU core.
+- **GPU**: summed from per-process `amdgpu` DRM counters in `/proc/<pid>/fdinfo/*` (`drm-engine-*`, `drm-resident-vram`, `drm-resident-gtt`), deduplicated by `drm-client-id`. Both apps used the same `amdgpu` device (`0000:65:00.0`).
+- **Scope**: These numbers reflect warm page/shader cache on one Linux Wayland machine and a 29-note vault with no third-party plugins. They do not measure cold boot from uncached disk, very large vaults, interactive scrolling/typing frame pacing or battery draw.
+
+Run this from the repository root on Linux Wayland with an `amdgpu` (or DRM fdinfo-capable) GPU:
+
+```sh
+cargo build --release --locked -p rustdian-app
+rustc --edition 2024 -O tools/parity/bench.rs -o target/bench
+target/bench --runs 5
+```
 
 ## Files on disk
 
@@ -15,7 +53,7 @@ Measured on 28 December 2026 on CachyOS Linux x86-64. The installed packages wer
 
 The [measurement program](../../tools/parity/footprint.rs) sums the lengths of regular files, skips symlinks in directory walks and counts each device and inode once per column. It includes all files in `/usr/lib/obsidian` and `/usr/lib/electron43` for Obsidian. Rustdian's executable embeds its assets and draws through GPUI. It has no separate runtime directory. The last component counts additional files resolved by `ldd` for the Electron executable and the Rustdian binary, including the latter's libmpv dependencies. One MiB is 1,048,576 bytes.
 
-Shared libraries and Electron can serve other apps. This method includes their full size in each applicable column. It excludes launcher scripts, separately installed icons, GPU drivers loaded at runtime, user profiles, caches, vaults, development packages and build artifacts outside the selected paths. Results depend on the package versions and distribution. No RAM, startup time, download size or incremental installation cost was measured.
+Shared libraries and Electron can serve other apps. This method includes their full size in each applicable column. It excludes launcher scripts, separately installed icons, GPU drivers loaded at runtime, user profiles, caches, vaults, development packages and build artifacts outside the selected paths. Results depend on the package versions and distribution. Download size and incremental installation cost were not measured.
 
 Run this from the repository root with trusted local executables. The optional three arguments are the Obsidian directory, the Electron directory and the Rustdian binary.
 
