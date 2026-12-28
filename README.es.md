@@ -15,7 +15,7 @@
 [![Stars](https://img.shields.io/github/stars/Niiihuel/rustdian?style=flat&logo=github&color=ffcc00)](https://github.com/Niiihuel/rustdian/stargazers)
 [![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-ff2d55?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Niiihuel)
 
-**[Ver el video](docs/media/rustdian.mp4) · [Probar la bóveda](#probar-atlas-austral) · [Comparar con Obsidian](#obsidian-y-rustdian) · [English](README.md)**
+**[Ver el video](docs/media/rustdian.mp4) · [Probar la bóveda](#probar-atlas-austral) · [Comparar con Obsidian](#obsidian-y-rustdian) · [Contribuir](#contribuir) · [English](README.md)**
 
 ![Rustdian en tema oscuro con una bitácora del cielo de invierno, el explorador de archivos y los enlaces entrantes](docs/media/workspace.png)
 
@@ -23,7 +23,8 @@
 
 **Rustdian** abre una carpeta de archivos Markdown como bóveda. Escribí una nota, conectala con otras usando `[[enlaces]]` y seguí las conexiones en el grafo. También podés organizar esas notas en un lienzo o verlas como filas de una tabla.
 
-La interfaz está en español. Es una versión temprana de escritorio. **Usá una copia de tu bóveda** para probar ediciones, cambios de nombre y movimientos de archivos.
+> [!NOTE]
+> **En desarrollo:** Rustdian todavía no está completo y sigue en desarrollo activo. **Todas las contribuciones son bienvenidas** — mirá [Contribuir](#contribuir) y [CONTRIBUTING.es.md](CONTRIBUTING.es.md). La interfaz está actualmente en español. **Usá una copia de tu bóveda** para probar ediciones, cambios de nombre y movimientos de archivos.
 
 ## Recorrido de 42 segundos
 
@@ -103,6 +104,15 @@ Algunos archivos compartidos pueden estar instalados de antemano, por lo que est
 ### Límites actuales
 
 Las tarjetas web del lienzo muestran su dirección. Bases abre los mapas y tableros Kanban como tablas. El selector de color del grafo todavía no tiene cuentagotas de pantalla. Falta comprobar a mano el traslado de una bóveda completa. Las [especificaciones](docs/specs) describen el comportamiento de referencia y las diferencias pendientes.
+
+## Contribuir
+
+**Rustdian todavía no está terminado y todas las contribuciones son bienvenidas**: reportes de errores, correcciones, paridad visual/funcional, mejoras de rendimiento, soporte para macOS y Windows, internacionalización, tests y documentación. Se aceptan issues y PRs en español o inglés.
+
+- **Herramientas de IA bienvenidas con revisión humana:** podés usar asistentes de código (Claude, Codex, Copilot, Cursor, etc.) siempre que leas, pruebes y entiendas cada línea que enviás, indiques el uso de IA en el PR y escribas las descripciones y respuestas con tus propias palabras. No se aceptan PRs totalmente autónomos ni sin revisión humana.
+- **Código limpio:** todo el código debe ser Rust/GPUI original compatible con Apache 2.0 (nunca copiar ni portar código propietario).
+
+Leé [CONTRIBUTING.es.md](CONTRIBUTING.es.md) ([English version](CONTRIBUTING.md)) antes de abrir un pull request.
 
 ## Apoyar el proyecto
 

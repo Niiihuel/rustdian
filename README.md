@@ -15,7 +15,7 @@
 [![Stars](https://img.shields.io/github/stars/Niiihuel/rustdian?style=flat&logo=github&color=ffcc00)](https://github.com/Niiihuel/rustdian/stargazers)
 [![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-ff2d55?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Niiihuel)
 
-**[Watch the demo](docs/media/rustdian.mp4) · [Try the sample vault](#try-atlas-austral) · [Obsidian comparison](#obsidian-and-rustdian) · [Español](README.es.md)**
+**[Watch the demo](docs/media/rustdian.mp4) · [Try the sample vault](#try-atlas-austral) · [Obsidian comparison](#obsidian-and-rustdian) · [Contributing](#contributing) · [Español](README.es.md)**
 
 ![Rustdian in dark mode, with a field note about the winter sky, a file tree and the notes that link back to it](docs/media/workspace.png)
 
@@ -23,7 +23,8 @@
 
 **Rustdian** opens a folder of Markdown files as a vault. Write a note, link it with `[[wikilinks]]`, then follow its connections in the graph. The same notes can appear as cards on a canvas or rows in a searchable table.
 
-The interface is in Spanish. This is an early desktop build. **Use a copy of your vault** while testing edits, renames and file moves.
+> [!NOTE]
+> **Work in progress:** Rustdian is still in active development and is not yet feature-complete. **All contributions are welcome** — see [Contributing](#contributing) and [CONTRIBUTING.md](CONTRIBUTING.md). The interface is currently in Spanish. **Use a copy of your vault** while testing edits, renames and file moves.
 
 ## A 42-second tour
 
@@ -103,6 +104,15 @@ Shared files can already be installed, so disk totals do not predict incremental
 ### Current limits
 
 Canvas web cards show their URL. Map and Kanban views in Bases fall back to a table. The graph color picker lacks a screen eyedropper. Moving a whole vault still needs manual verification. The [design notes](docs/specs) document the reference behavior and remaining differences.
+
+## Contributing
+
+**Rustdian is not finished yet and all contributions are welcome** — bug reports, bug fixes, UI/UX parity work, performance improvements, macOS and Windows support, English/i18n localization, tests and documentation. English and Spanish are both welcome.
+
+- **AI tools are welcome with a human in the loop:** You may use coding assistants (Claude, Codex, Copilot, Cursor, etc.), provided you read, test and understand every line you submit, disclose AI assistance in your PR, and write PR descriptions and review replies in your own words. Fully autonomous or unreviewed AI PRs are not accepted.
+- **Clean-room rule:** All code must be original Rust/GPUI compatible with Apache 2.0 (never copy or port proprietary code).
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) ([versión en español](CONTRIBUTING.es.md)) before opening a pull request.
 
 ## Support
 
