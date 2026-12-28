@@ -111,7 +111,7 @@ Shared files can already be installed, so disk totals do not predict incremental
 **Rustdian is not finished yet and all contributions are welcome** — bug reports, bug fixes, UI/UX parity work, performance improvements, macOS and Windows support, English/i18n localization, tests and documentation. English and Spanish are both welcome.
 
 - **AI tools are welcome with a human in the loop:** You may use coding assistants (Claude, Codex, Copilot, Cursor, etc.), provided you read, test and understand every line you submit, disclose AI assistance in your PR, and write PR descriptions and review replies in your own words. Fully autonomous or unreviewed AI PRs are not accepted.
-- **Clean-room rule:** All code must be original Rust/GPUI compatible with Apache 2.0 (never copy or port proprietary code).
+- **Original code:** All code must be original Rust/GPUI compatible with Apache 2.0 (never copy or port proprietary code). To be open about it: the [specifications](docs/specs) come from running Obsidian and from inspecting its installed files, including parts of its scripts, and each one cites what it looked at.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) ([versión en español](CONTRIBUTING.es.md)) before opening a pull request.
 

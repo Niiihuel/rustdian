@@ -111,7 +111,7 @@ Algunos archivos compartidos pueden estar instalados de antemano, por lo que est
 **Rustdian todavía no está terminado y todas las contribuciones son bienvenidas**: reportes de errores, correcciones, paridad visual/funcional, mejoras de rendimiento, soporte para macOS y Windows, internacionalización, tests y documentación. Se aceptan issues y PRs en español o inglés.
 
 - **Herramientas de IA bienvenidas con revisión humana:** podés usar asistentes de código (Claude, Codex, Copilot, Cursor, etc.) siempre que leas, pruebes y entiendas cada línea que enviás, indiques el uso de IA en el PR y escribas las descripciones y respuestas con tus propias palabras. No se aceptan PRs totalmente autónomos ni sin revisión humana.
-- **Código limpio:** todo el código debe ser Rust/GPUI original compatible con Apache 2.0 (nunca copiar ni portar código propietario).
+- **Código original:** todo el código debe ser Rust/GPUI original compatible con Apache 2.0 (nunca copiar ni portar código propietario). Para ser transparentes: las [especificaciones](docs/specs) salen de usar Obsidian y de inspeccionar sus archivos instalados, incluidas partes de sus scripts, y cada una cita lo que miró.
 
 Leé [CONTRIBUTING.es.md](CONTRIBUTING.es.md) ([English version](CONTRIBUTING.md)) antes de abrir un pull request.
 

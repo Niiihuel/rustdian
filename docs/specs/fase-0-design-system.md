@@ -6,7 +6,7 @@
 - **SHA-256 del ASAR**: `42bf7f34782752f159d63c17ac6bac4ad01dd55709578f9879f76f8295abb2eb`
 - **Versión observada (`package.json`)**: `1.15.1`
 - **Archivo CSS analizado**: `app.css` (`600,178 bytes`, SHA-256 `1bca212a6bd589fbfbbb8db28b6274524e79de8d20a455e3b25ad69b358e4895`)
-- **Alcance Clean-Room**: Únicamente se documentan valores numéricos, fórmulas cromáticas y tokens CSS como referencia de diseño. Ningún código ni asset propietario es copiado a `rustdian`.
+- **Alcance**: Únicamente se documentan valores numéricos, fórmulas cromáticas y tokens CSS como referencia de diseño. Ningún código ni asset propietario es copiado a `rustdian`.
 
 ---
 

@@ -13,13 +13,13 @@ Podés abrir issues, discusiones y pull requests tanto en **español** como en *
 - **Multiplataforma e idiomas**: hoy la plataforma principal probada es Linux x86-64; cualquier ayuda para compilar y probar en macOS/Windows o agregar soporte multilenguaje es muy valiosa.
 - **Tests y benchmarks**: pruebas unitarias en los crates del workspace y mediciones reproducibles en [tools/parity](tools/parity).
 
-## Regla de código limpio y licencias
+## Código original y licencias
 
 Rustdian es un proyecto independiente open-source bajo la [licencia Apache 2.0](LICENSE).
 
 - Todo el código aportado debe ser **Rust / GPUI 100 % original**.
 - **Nunca** copies, pegues ni portes código propietario de Obsidian ni de fuentes con licencias incompatibles.
-- Las especificaciones de [docs/specs](docs/specs) registran comportamiento, medidas y tokens visuales. Salen de usar Obsidian y de inspeccionar sus archivos instalados (su hoja de estilos y partes de sus scripts), como cita cada una. Las implementaciones se escriben desde cero a partir de esas especificaciones, sin copiar ni portar su código.
+- Las especificaciones de [docs/specs](docs/specs) registran comportamiento, medidas y tokens visuales. Salen de usar Obsidian y de inspeccionar sus archivos instalados (su hoja de estilos y partes de sus scripts), como cita cada una, así que este **no** es un proyecto «clean-room». Las implementaciones se escriben desde cero a partir de esas especificaciones, sin copiar ni portar su código.
 - Los íconos vienen de Lucide y Feather, y las fuentes de sus proyectos de código abierto, con las licencias de [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). No agregues dibujos propios de Obsidian.
 
 ## Flujo de trabajo
@@ -55,4 +55,4 @@ Escribí **vos mismo** los issues, descripciones de PR y respuestas de revisión
 ### 5. Cambios verificados y acotados
 - Validá cada afirmación técnica localmente con salidas reales de compilación, tests y ejecución.
 - Limpiá comentarios redundantes generados por IA, refactors no relacionados y cambios fuera del alcance del PR.
-- Asegurate de que todo código asistido por IA sea original y compatible con la [licencia Apache 2.0](LICENSE) (ver [Regla de código limpio y licencias](#regla-de-c%C3%B3digo-limpio-y-licencias)).
+- Asegurate de que todo código asistido por IA sea original y compatible con la [licencia Apache 2.0](LICENSE) (ver [Código original y licencias](#c%C3%B3digo-original-y-licencias)).

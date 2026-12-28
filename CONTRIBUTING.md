@@ -13,13 +13,13 @@ Both **English** and **Spanish** are welcome in issues, pull requests, and discu
 - **Platform support & localization**: Linux x86-64 is currently the primary tested target; help porting and testing on macOS and Windows or adding multi-language UI support is especially valuable.
 - **Tests and benchmarks**: unit tests across the workspace crates and reproducible comparisons in [tools/parity](tools/parity).
 
-## Clean-room & licensing rule
+## Original code and licenses
 
 Rustdian is an independent open-source project licensed under the [Apache License 2.0](LICENSE).
 
 - All contributed code must be **100% original Rust/GPUI**.
 - **Never** copy, paste, or port proprietary code from Obsidian or any source with an incompatible license.
-- The specifications in [docs/specs](docs/specs) record behavior, measurements and visual tokens. They come from running Obsidian and from inspecting its installed files (its style sheet and parts of its scripts), as each one cites. Implementations are written from scratch from those specifications, without copying or porting its code.
+- The specifications in [docs/specs](docs/specs) record behavior, measurements and visual tokens. They come from running Obsidian and from inspecting its installed files (its style sheet and parts of its scripts), as each one cites, so this is **not** a clean-room project. Implementations are written from scratch from those specifications, without copying or porting its code.
 - Icons come from Lucide and Feather, and fonts from their open-source projects, under the licenses in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Do not add artwork of Obsidian's.
 
 ## Development workflow
@@ -55,4 +55,4 @@ Please write issue descriptions, pull request summaries, and review replies **yo
 ### 5. Keep diffs grounded and verified
 - Verify every technical claim locally with real compiler, test, and runtime output.
 - Strip redundant AI-generated comments, unrelated refactors, and speculative changes outside the scope of your PR.
-- Ensure all AI-assisted code is original and compatible with the [Apache License 2.0](LICENSE) (see [Clean-room & licensing rule](#clean-room--licensing-rule) above).
+- Ensure all AI-assisted code is original and compatible with the [Apache License 2.0](LICENSE) (see [Original code and licenses](#original-code-and-licenses) above).
