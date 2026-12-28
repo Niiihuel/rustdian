@@ -103,7 +103,7 @@ Algunos archivos compartidos pueden estar instalados de antemano, por lo que est
 
 ### Límites actuales
 
-- **Sin sistema ni ecosistema de plugins todavía:** el soporte para plugins de la comunidad y su ecosistema aún no existe y no se desarrollará hasta terminar primero todas las funciones y complementos oficiales equivalentes a Obsidian (alrededor de 29–30 módulos integrados).
+- **Primero las funciones oficiales (24 / 29 implementadas), sin sistema de plugins todavía:** Rustdian ya implementa 24 de los 29 complementos oficiales de Obsidian (incluyendo Bases, Canvas, Vista gráfica, Recuperación de archivos, Espacios de trabajo y Comandos de barra diagonal). Todavía faltan **Grabadora de audio**, **Diapositivas (Slides)** y **Visor web**, mientras que **Sync** y **Publish** son servicios propietarios en la nube de Obsidian. El sistema y ecosistema de plugins de la comunidad no se desarrollará hasta completar primero los complementos oficiales locales. Mirá la [tabla de estado completa](docs/parity/README.md#core-features-and-built-in-plugins).
 - **Vistas y detalles pendientes:** las tarjetas web del lienzo muestran su dirección; Bases abre los mapas y tableros Kanban como tablas; el selector de color del grafo todavía no tiene cuentagotas de pantalla; falta comprobar a mano el traslado de una bóveda completa. Las [especificaciones](docs/specs) describen el comportamiento de referencia y las diferencias pendientes.
 
 ## Contribuir

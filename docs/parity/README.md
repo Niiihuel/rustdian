@@ -120,3 +120,39 @@ cargo test --locked -p rustdian-app formulas_answer_as_the_original
 ```
 
 The test matched **588 out of 588** recorded cases.
+
+## Core features and built-in plugins
+
+Rustdian currently implements **24 of Obsidian's 29 built-in core plugins** (with some partial views noted in [README.md](../../README.md#current-limits)). Three local core plugins remain to be implemented (**Audio recorder**, **Slides**, **Web viewer**), while **Sync** and **Publish** are Obsidian's proprietary hosted services. A third-party/community plugin system will not be started until the local official core features are complete.
+
+| Official Obsidian plugin | Status in Rustdian | Evidence in source |
+| --- | --- | --- |
+| Backlinks | Implemented | `ShowBacklinks`, [link_panels.rs](../../crates/rustdian-app/src/knowledge_ui/link_panels.rs) |
+| Bases | Implemented (table/cards/list; map & Kanban fall back to table) | [bases.rs](../../crates/rustdian-app/src/bases.rs), [bases/table.rs](../../crates/rustdian-app/src/bases/table.rs) |
+| Bookmarks | Implemented | [bookmarks.rs](../../crates/rustdian-app/src/knowledge_ui/bookmarks.rs) |
+| Canvas | Implemented (web cards show URL) | [canvas_board.rs](../../crates/rustdian-app/src/canvas_board.rs), [canvas_view.rs](../../crates/rustdian-app/src/canvas_view.rs) |
+| Command palette | Implemented | [command_modal.rs](../../crates/rustdian-app/src/command_modal.rs) |
+| Daily notes | Implemented | [daily.rs](../../crates/rustdian-app/src/daily.rs) |
+| File explorer | Implemented | [file_explorer.rs](../../crates/rustdian-app/src/file_explorer.rs) |
+| File recovery | Implemented | [recovery.rs](../../crates/rustdian-app/src/recovery.rs), `snapshots` |
+| Footnotes view | Implemented | `ShowFootnotes`, [footnotes_panel.rs](../../crates/rustdian-app/src/knowledge_ui/footnotes_panel.rs) |
+| Graph view | Implemented (no screen eyedropper) | [graph_view.rs](../../crates/rustdian-app/src/graph_view.rs), [graph_data.rs](../../crates/rustdian-app/src/graph_data.rs) |
+| Note composer | Implemented | `Merge` and `Extract` in [shell.rs](../../crates/rustdian-app/src/shell.rs) |
+| Outgoing links | Implemented | `ShowOutgoing`, [link_panels.rs](../../crates/rustdian-app/src/knowledge_ui/link_panels.rs) |
+| Outline | Implemented | `ShowOutline`, [side_panels.rs](../../crates/rustdian-app/src/knowledge_ui/side_panels.rs) |
+| Page preview | Implemented | [page_preview.rs](../../crates/rustdian-app/src/page_preview.rs) |
+| Properties view | Implemented | `ShowAllProperties`, [properties.rs](../../crates/rustdian-app/src/knowledge_ui/properties.rs) |
+| Quick switcher | Implemented | `OpenQuickSwitcher`, [prompt.rs](../../crates/rustdian-app/src/prompt.rs) |
+| Random note | Implemented | `OpenRandom`, [pages.rs](../../crates/rustdian-app/src/settings_ui/pages.rs) |
+| Search | Implemented | [search_panel.rs](../../crates/rustdian-app/src/knowledge_ui/search_panel.rs) |
+| Slash commands | Implemented (off by default, as in Obsidian) | `slash-command` in [suggest.rs](../../crates/rustdian-app/src/knowledge_ui/suggest.rs) and [pages.rs](../../crates/rustdian-app/src/settings_ui/pages.rs) |
+| Tags view | Implemented | `ShowTags`, [side_panels.rs](../../crates/rustdian-app/src/knowledge_ui/side_panels.rs) |
+| Templates | Implemented | `InsertTemplate`, [pages.rs](../../crates/rustdian-app/src/settings_ui/pages.rs) |
+| Unique note creator | Implemented | [unique.rs](../../crates/rustdian-app/src/unique.rs) |
+| Word count | Implemented | `NoteStats`, `render_status_bar` in [shell.rs](../../crates/rustdian-app/src/shell.rs) |
+| Workspaces | Implemented | [layouts.rs](../../crates/rustdian-app/src/layouts.rs) |
+| Audio recorder | Not implemented yet | Audio/video playback exists via `libmpv`; microphone recording does not |
+| Slides | Not implemented yet | — |
+| Web viewer | Not implemented yet | Canvas web cards currently display their URL |
+| Sync | Not implemented (proprietary hosted service) | Local vaults can be synced externally (Git, Syncthing, etc.) |
+| Publish | Not implemented (proprietary hosted service) | — |
