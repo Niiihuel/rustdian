@@ -62,12 +62,15 @@ impl VaultWatcher {
                         break;
                     }
 
-                    let timeout = match dirty_since {
-                        Some(since) => DEBOUNCE_WINDOW.saturating_sub(since.elapsed()),
-                        None => Duration::from_millis(200),
+                    let received = match dirty_since {
+                        Some(since) => {
+                            let timeout = DEBOUNCE_WINDOW.saturating_sub(since.elapsed());
+                            raw_rx.recv_timeout(timeout)
+                        }
+                        None => raw_rx.recv().map_err(|_| RecvTimeoutError::Disconnected),
                     };
 
-                    match raw_rx.recv_timeout(timeout) {
+                    match received {
                         Ok(Ok(event)) => {
                             if is_relevant_event(&root_for_thread, &event) {
                                 dirty_since = Some(Instant::now());

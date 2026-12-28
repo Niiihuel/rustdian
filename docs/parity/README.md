@@ -10,17 +10,17 @@ Each app ran one untimed warm-up launch to initialize its profile, saved workspa
 
 | Metric (median and min–max across 5 runs) | Obsidian 1.16.2 | Rustdian 0.1.0 |
 | --- | ---: | ---: |
-| Startup to ready note | 885.8 ms (831.7–1,161.1) | 540.4 ms (245.2–983.0) |
-| RAM total PSS (full process tree) | 495.2 MiB (494.6–500.6) | 127.2 MiB (65.4–130.7) |
-| RAM private (full process tree) | 347.3 MiB (345.8–352.5) | 126.2 MiB (60.0–129.7) |
+| Startup to ready note | 1,011.5 ms (770.2–1,131.7) | 505.2 ms (327.6–676.7) |
+| RAM total PSS (full process tree) | 488.7 MiB (479.3–490.0) | 83.6 MiB (82.8–84.4) |
+| RAM private (full process tree) | 341.1 MiB (330.8–341.9) | 82.6 MiB (81.8–83.5) |
 | OS processes (idle) | 7 (7–7) | 1 (1–1) |
-| CPU time startup + settle (0–5 s) | 2,310 ms (1,900–2,540) | 420 ms (320–580) |
-| CPU usage at idle (5–15 s, % of 1 core) | 0.7% (0.3–1.8) | 1.1% (0.7–1.6) |
-| GPU engine time startup + settle (0–5 s) | 17.9 ms (14.2–22.6) | 180.7 ms (166.7–501.5) |
-| GPU engine usage at idle (5–15 s) | 0.1% (0.0–0.3) | 0.3% (0.3–3.3) |
-| GPU resident VRAM | 30.2 MiB (18.2–34.7) | 25.5 MiB (16.8–35.5) |
-| GPU resident GTT | 128.8 MiB (103.1–153.8) | 162.5 MiB (152.6–171.3) |
-| **GPU resident total (VRAM + GTT)** | **157.3 MiB** (133.2–184.0) | **188.0 MiB** (188.0–188.1) |
+| CPU time startup + settle (0–5 s) | 3,840 ms (2,040–4,100) | 330 ms (300–390) |
+| CPU usage at idle (5–15 s, % of 1 core) | 0.2% (0.0–0.3) | 0.0% (0.0–0.8) |
+| GPU engine time startup + settle (0–5 s) | 18.6 ms (13.4–20.5) | 174.1 ms (163.9–471.6) |
+| GPU engine usage at idle (5–15 s) | 0.0% (0.0–0.0) | 0.0% (0.0–3.7) |
+| GPU resident VRAM | 22.2 MiB (1.3–23.7) | 9.8 MiB (0.9–9.8) |
+| GPU resident GTT | 147.4 MiB (127.0–200.4) | 178.3 MiB (178.3–187.3) |
+| **GPU resident total (VRAM + GTT)** | **169.6 MiB** (149.2–201.7) | **188.1 MiB** (188.1–188.2) |
 
 ### Measurement method and limits
 
@@ -46,12 +46,12 @@ Measured on 28 December 2026 on CachyOS Linux x86-64. The installed packages wer
 
 | Scope | Obsidian bytes | Rustdian bytes |
 | --- | ---: | ---: |
-| App payload | 25,859,012 | 52,431,248 |
+| App payload | 25,859,012 | 48,505,872 |
 | Separate runtime directory | 354,323,908 | 0 |
-| Additional linked libraries | 114,862,264 | 255,337,928 |
-| **Total** | **495,045,184** | **307,769,176** |
+| Additional linked libraries | 114,862,264 | 4,805,600 |
+| **Total** | **495,045,184** | **53,311,472** |
 
-The [measurement program](../../tools/parity/footprint.rs) sums the lengths of regular files, skips symlinks in directory walks and counts each device and inode once per column. It includes all files in `/usr/lib/obsidian` and `/usr/lib/electron43` for Obsidian. Rustdian's executable embeds its assets and draws through GPUI. It has no separate runtime directory. The last component counts additional files resolved by `ldd` for the Electron executable and the Rustdian binary, including the latter's libmpv dependencies. One MiB is 1,048,576 bytes.
+The [measurement program](../../tools/parity/footprint.rs) sums the lengths of regular files, skips symlinks in directory walks and counts each device and inode once per column. It includes all files in `/usr/lib/obsidian` and `/usr/lib/electron43` for Obsidian. Rustdian's executable embeds its assets and draws through GPUI, with no separate runtime directory. The last component counts additional files resolved by `ldd` for the Electron executable and the Rustdian binary (11 shared libraries for Rustdian). On Unix, Rustdian loads `libmpv` lazily via `dlopen` only when playing audio or video, so `libmpv` and its FFmpeg/codec dependencies are not part of the startup `ldd` closure (they are loaded at runtime if media playback is used). One MiB is 1,048,576 bytes.
 
 Shared libraries and Electron can serve other apps. This method includes their full size in each applicable column. It excludes launcher scripts, separately installed icons, GPU drivers loaded at runtime, user profiles, caches, vaults, development packages and build artifacts outside the selected paths. Results depend on the package versions and distribution. Download size and incremental installation cost were not measured.
 

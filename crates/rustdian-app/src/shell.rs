@@ -82,7 +82,6 @@ pub(crate) use knowledge_ui::{clear_button, ring};
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
-use std::sync::mpsc::RecvTimeoutError;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -843,7 +842,8 @@ pub struct AppShell {
     editing_search: bool,
     find: Option<note_find::NoteFind>,
     caret_visible: bool,
-    caret_blink_gen: usize,
+    window_active: bool,
+    caret_blink_task: Option<gpui::Task<()>>,
 
     vault_watcher: Option<VaultWatcher>,
     watcher_gen: usize,
@@ -944,7 +944,8 @@ impl AppShell {
             editing_search: false,
             find: None,
             caret_visible: true,
-            caret_blink_gen: 0,
+            window_active: window.is_window_active(),
+            caret_blink_task: None,
             vault_watcher: None,
             watcher_gen: 0,
             left_anim_gen: 0,
@@ -959,37 +960,90 @@ impl AppShell {
             cx.refresh_windows();
         })
         .detach();
+        cx.observe_window_activation(window, |shell, window, cx| {
+            let active = window.is_window_active();
+            if shell.window_active != active {
+                shell.window_active = active;
+                if !active {
+                    shell.caret_blink_task = None;
+                    if !shell.caret_visible {
+                        shell.caret_visible = true;
+                        cx.notify();
+                    }
+                }
+            }
+        })
+        .detach();
         bind_keys(cx, &shell.config.settings);
         if let Some(vault_path) = saved_vault {
             shell.open_vault_path(vault_path, false, cx);
             shell.grow = false;
         }
-        shell.reset_caret_blink(cx);
 
         shell
+    }
+
+    /// Whether a text caret is currently shown on screen and should blink.
+    fn has_blinking_caret(&self, cx: &App) -> bool {
+        let secondary_open = self.settings_window().is_some()
+            || self.starter_window(cx).is_some()
+            || self.screen == AppScreen::Starter
+            || self.active_modal == Some(ShellModal::Settings);
+        if secondary_open {
+            return true;
+        }
+        if !self.window_active {
+            return false;
+        }
+        if self.prompt.is_some()
+            || self.dialog.is_some()
+            || self.find.is_some()
+            || self.editing_search
+            || self.editing_property()
+            || self.editing_footnote()
+            || self.editing_preview()
+            || self.explorer.renaming.is_some()
+            || self.knowledge.filter_focused.is_some()
+            || self.used_pdf().is_some()
+            || self.bookmarks.editing()
+            || self.base_panel.is_some()
+            || self.recovery_open(false)
+            || self.recovery_open(true)
+            || self.boards.values().any(|board| board.editing.is_some())
+            || self.bases.values().any(bases::table::OpenBase::has_caret)
+        {
+            return true;
+        }
+        if self.explorer_has_keys() || self.tree_with_keys().is_some() || self.viewer.is_some() {
+            return false;
+        }
+        self.layout.view_tab().is_some_and(|tab| {
+            tab.kind == TabKind::MarkdownFile && tab.view_mode == ViewMode::LivePreview
+        })
     }
 
     /// Reinicia el ciclo de parpadeo del cursor (`530 ms`), dejándolo visible al instante
     /// tras cualquier tecla o clic (idéntico a CodeMirror / Obsidian).
     fn reset_caret_blink(&mut self, cx: &mut Context<Self>) {
         self.caret_visible = true;
-        self.caret_blink_gen = self.caret_blink_gen.wrapping_add(1);
-        let blink_gen = self.caret_blink_gen;
-        cx.spawn(async move |this, cx| {
+        self.caret_blink_task = None;
+        if !self.has_blinking_caret(cx) {
+            return;
+        }
+        self.caret_blink_task = Some(cx.spawn(async move |this, cx| {
             loop {
                 cx.background_executor()
                     .timer(Duration::from_millis(CARET_BLINK_MS))
                     .await;
                 let keep_going = this
                     .update(cx, |shell, cx| {
-                        if shell.caret_blink_gen != blink_gen {
+                        if !shell.has_blinking_caret(cx) {
+                            shell.caret_visible = true;
+                            shell.caret_blink_task = None;
                             return false;
                         }
-                        let settings = shell.settings_window().is_some() || shell.screen == AppScreen::Starter || shell.starter_window(cx).is_some() || shell.active_modal == Some(ShellModal::Settings);
-                        if settings || shell.screen == AppScreen::Workspace && shell.active_modal.is_none() {
-                            shell.caret_visible = !shell.caret_visible;
-                            cx.notify();
-                        }
+                        shell.caret_visible = !shell.caret_visible;
+                        cx.notify();
                         true
                     })
                     .unwrap_or(false);
@@ -997,8 +1051,7 @@ impl AppShell {
                     break;
                 }
             }
-        })
-        .detach();
+        }));
     }
 
     pub fn set_hovered_tooltip(
@@ -1047,8 +1100,12 @@ impl AppShell {
             }
         };
 
+        let prev_last = self.config.last_vault.clone();
+        let prev_recent = self.config.recent_vaults.clone();
         self.config.record_opened_vault(canonical.clone());
-        if let Err(err) = self.config.save() {
+        if (self.config.last_vault != prev_last || self.config.recent_vaults != prev_recent)
+            && let Err(err) = self.config.save()
+        {
             eprintln!("Advertencia: no se pudo guardar config.json: {err}");
         }
 
@@ -1058,19 +1115,30 @@ impl AppShell {
             .filter(|s| !s.is_empty())
             .unwrap_or_else(|| canonical.display().to_string());
 
-        let initial_file = FileTreeNode::first_markdown_file(&tree).map(|path| {
-            let rel = path
-                .strip_prefix(&canonical)
-                .unwrap_or(&path)
-                .display()
-                .to_string();
-            let title = path
-                .file_stem()
-                .map(|s| s.to_string_lossy().to_string())
-                .unwrap_or_else(|| "Nota".into());
-            let content = std::fs::read_to_string(&path).unwrap_or_default();
-            (path, rel, title, content)
-        });
+        let has_saved_workspace = self
+            .config
+            .workspaces
+            .get(canonical.to_string_lossy().as_ref())
+            .and_then(saved_workspace::SavedWorkspace::read)
+            .is_some();
+
+        let initial_file = if has_saved_workspace {
+            None
+        } else {
+            FileTreeNode::first_markdown_file(&tree).map(|path| {
+                let rel = path
+                    .strip_prefix(&canonical)
+                    .unwrap_or(&path)
+                    .display()
+                    .to_string();
+                let title = path
+                    .file_stem()
+                    .map(|s| s.to_string_lossy().to_string())
+                    .unwrap_or_else(|| "Nota".into());
+                let content = std::fs::read_to_string(&path).unwrap_or_default();
+                (path, rel, title, content)
+            })
+        };
 
         self.vault_name = vault_label.into();
         self.explorer.vault_root = Some(canonical.clone());
@@ -1146,29 +1214,21 @@ impl AppShell {
                         let Ok(guard) = rx_bg.lock() else {
                             return None;
                         };
-                        match guard.recv_timeout(Duration::from_millis(250)) {
+                        match guard.recv() {
                             Ok(mut changed) => {
                                 while let Ok(more) = guard.try_recv() {
                                     changed.extend(more);
                                 }
                                 Some(changed)
                             }
-                            Err(RecvTimeoutError::Timeout) => Some(Vec::new()),
-                            Err(RecvTimeoutError::Disconnected) => None,
+                            Err(_) => None,
                         }
                     })
                     .await;
 
                 match signal {
                     None => break,
-                    Some(changed) if changed.is_empty() => {
-                        let still_active = this
-                            .update(cx, |shell, _| shell.watcher_gen == current_gen)
-                            .unwrap_or(false);
-                        if !still_active {
-                            break;
-                        }
-                    }
+                    Some(changed) if changed.is_empty() => continue,
                     Some(changed) => {
                         let params = this
                             .update(cx, |shell, cx| {

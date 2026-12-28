@@ -105,6 +105,19 @@ impl SettingsUi {
 }
 
 impl AppShell {
+    pub(crate) fn update_default_monospace_font(&mut self, mono: SharedString, cx: &mut App) {
+        if let Some(own) = self.settings_ui.own_fonts.as_mut() {
+            own[2] = mono.clone();
+        }
+        if self.config.settings.mono_fonts.is_empty() {
+            let theme = cx.global_mut::<AppTheme>();
+            if theme.typography.font_monospace != mono {
+                theme.typography.font_monospace = mono;
+                cx.refresh_windows();
+            }
+        }
+    }
+
     pub(super) fn apply_settings_theme(&mut self, cx: &mut App) {
         let settings = &self.config.settings;
         self.layout.opening_mode = if settings.open_in_reading { ViewMode::Reading } else { ViewMode::LivePreview };
@@ -119,13 +132,14 @@ impl AppShell {
                 _ => ThemeMode::Light,
             },
         };
+        let mut installed: Option<Vec<String>> = None;
         let chosen = [&settings.interface_fonts, &settings.text_fonts, &settings.mono_fonts].map(|names| {
             // The first one that is installed.
             if names.is_empty() {
                 return None;
             }
-            let installed = cx.text_system().all_font_names();
-            names.iter().find(|name| installed.contains(name)).map(|name| SharedString::from(name.clone()))
+            let list = installed.get_or_insert_with(|| cx.text_system().all_font_names());
+            names.iter().find(|name| list.contains(name)).map(|name| SharedString::from(name.clone()))
         });
         let theme = cx.global_mut::<AppTheme>();
         let fonts = &mut theme.typography;

@@ -56,7 +56,7 @@ cd rustdian
 cargo run --release --locked -p rustdian-app
 ```
 
-El binario incluye las fuentes y los íconos. Para el reproductor usa la libmpv del sistema. Ejecutá `cargo test --workspace --locked` para probar los cinco paquetes del proyecto.
+El binario incluye las fuentes y los íconos, y carga la `libmpv` del sistema bajo demanda al abrir adjuntos de audio o video. Ejecutá `cargo test --workspace --locked` para probar los cinco paquetes del proyecto.
 
 ## Probar Atlas austral
 
@@ -75,28 +75,28 @@ Medido en el mismo equipo con CachyOS Linux x86-64 (AMD Ryzen 9 270, Radeon 780M
 
 | Métrica | Obsidian 1.16.2 | Rustdian 0.1.0 |
 | --- | ---: | ---: |
-| Arranque hasta nota lista | 885,8 ms | 540,4 ms |
-| RAM total (PSS, árbol de procesos) | 495,2 MiB | 127,2 MiB |
-| RAM privada (árbol de procesos) | 347,3 MiB | 126,2 MiB |
+| Arranque hasta nota lista | 1.011,5 ms | 505,2 ms |
+| RAM total (PSS, árbol de procesos) | 488,7 MiB | 83,6 MiB |
+| RAM privada (árbol de procesos) | 341,1 MiB | 82,6 MiB |
 | Procesos del sistema (en reposo) | 7 | 1 |
-| Tiempo de CPU en arranque + estabilización (5 s) | 2.310 ms | 420 ms |
-| Uso de CPU en reposo (10 s, % de 1 núcleo) | 0,7 % | 1,1 % |
-| Tiempo de GPU en arranque + estabilización (5 s) | 17,9 ms | 180,7 ms |
-| Uso de GPU en reposo (10 s) | 0,1 % | 0,3 % |
-| Memoria residente en GPU (VRAM + GTT) | 157,3 MiB | 188,0 MiB |
+| Tiempo de CPU en arranque + estabilización (5 s) | 3.840 ms | 330 ms |
+| Uso de CPU en reposo (10 s, % de 1 núcleo) | 0,2 % | 0,0 % |
+| Tiempo de GPU en arranque + estabilización (5 s) | 18,6 ms | 174,1 ms |
+| Uso de GPU en reposo (10 s) | 0,0 % | 0,0 % |
+| Memoria residente en GPU (VRAM + GTT) | 169,6 MiB | 188,1 MiB |
 
-Rustdian corre en un solo proceso con aproximadamente una cuarta parte de la RAM total de Obsidian y menos trabajo de CPU al arrancar. Como GPUI dibuja toda la interfaz y sus atlas por Vulkan, Rustdian usa más tiempo de motor GPU al iniciar y mantiene más memoria GTT residente. En reposo, ambas aplicaciones rondan el 1 % de un núcleo de CPU y menos del 0,5 % de GPU.
+Rustdian corre en un solo proceso con aproximadamente **5,8× menos RAM total**, **arranque 2× más rápido**, **~11× menos trabajo de CPU al iniciar** y **0,0 % de mediana en CPU y GPU en reposo**. Como GPUI dibuja toda la interfaz y sus atlas directamente por Vulkan, Rustdian usa más tiempo de motor GPU al iniciar y mantiene algo más de memoria GTT residente.
 
 ### Tamaño en disco
 
-Rustdian tiene un archivo de aplicación más grande y sus bibliotecas enlazadas ocupan más espacio. Obsidian también necesita una instalación separada de Electron.
+Rustdian tiene un ejecutable único más grande, mientras que Obsidian requiere un entorno Electron separado y más bibliotecas enlazadas. En Unix, Rustdian carga `libmpv` bajo demanda (`dlopen`) solo al reproducir audio o video.
 
 | Tamaño lógico de los archivos | Obsidian 1.16.2 | Rustdian 0.1.0 |
 | --- | ---: | ---: |
-| Archivos de la aplicación | 24,66 MiB | 50,00 MiB |
-| Aplicación con entorno de ejecución | 362,57 MiB | 50,00 MiB |
-| Bibliotecas enlazadas adicionales | 109,54 MiB | 243,51 MiB |
-| **Aplicación, entorno y bibliotecas** | **472,11 MiB** | **293,51 MiB** |
+| Archivos de la aplicación | 24,66 MiB | 46,26 MiB |
+| Aplicación con entorno de ejecución | 362,57 MiB | 46,26 MiB |
+| Bibliotecas enlazadas adicionales | 109,54 MiB | 4,58 MiB |
+| **Aplicación, entorno y bibliotecas** | **472,11 MiB** | **50,84 MiB** |
 
 Algunos archivos compartidos pueden estar instalados de antemano, por lo que estos totales no predicen el espacio adicional en otra máquina. **Las pruebas de comportamiento** usan una referencia anterior de Obsidian 1.15.1: Rustdian coincidió en los **588 resultados** registrados de fórmulas de Bases, y ambas aplicaciones contaron 24 palabras, 151 caracteres, cinco propiedades y un enlace entrante en la misma nota. Las [mediciones y capturas](docs/parity/README.md) incluyen los rangos mínimo–máximo, comandos, datos de prueba y sus límites.
 

@@ -1498,25 +1498,28 @@ pub struct LoadedFonts {
 /// The font of the interface, for what is drawn from its outlines.
 pub const INTERFACE_FONT: &[u8] = include_bytes!("../../../assets/fonts/inter/InterVariable.ttf");
 
-const EMBEDDED_FONTS: &[&[u8]] = &[
+const CORE_FONTS: &[&[u8]] = &[
     INTERFACE_FONT,
-    include_bytes!("../../../assets/fonts/inter/InterVariable-Italic.ttf"),
-    // GPUI no aplica el eje `wght` en Linux: cada peso usado va como instancia estática de la misma Inter.
+    // GPUI no aplica el eje `wght` en Linux: pesos base para el primer cuadro.
     include_bytes!("../../../assets/fonts/inter/Inter-Medium.ttf"),
-    include_bytes!("../../../assets/fonts/inter/Inter-MediumItalic.ttf"),
     include_bytes!("../../../assets/fonts/inter/Inter-SemiBold.ttf"),
+    include_bytes!("../../../assets/fonts/inter/Inter-Bold.ttf"),
+    // Bold with the letter spacing of a title, see `tools/fonts/track.rs`.
+    include_bytes!("../../../assets/fonts/inter/Inter-Title.ttf"),
+    include_bytes!("../../../assets/fonts/source-code-pro/SourceCodePro-Regular.ttf"),
+];
+
+const DEFERRED_FONTS: &[&[u8]] = &[
+    include_bytes!("../../../assets/fonts/inter/InterVariable-Italic.ttf"),
+    include_bytes!("../../../assets/fonts/inter/Inter-MediumItalic.ttf"),
     include_bytes!("../../../assets/fonts/inter/Inter-SemiBoldItalic.ttf"),
-    // Los pesos exactos de los títulos, y la negrita dentro de ellos.
+    // Los pesos exactos de los títulos y la negrita dentro de ellos.
     include_bytes!("../../../assets/fonts/inter/Inter-620.ttf"),
     include_bytes!("../../../assets/fonts/inter/Inter-640.ttf"),
     include_bytes!("../../../assets/fonts/inter/Inter-660.ttf"),
     include_bytes!("../../../assets/fonts/inter/Inter-680.ttf"),
     include_bytes!("../../../assets/fonts/inter/Inter-900.ttf"),
-    include_bytes!("../../../assets/fonts/inter/Inter-Bold.ttf"),
     include_bytes!("../../../assets/fonts/inter/Inter-BoldItalic.ttf"),
-    // Bold with the letter spacing of a title, see `tools/fonts/track.rs`.
-    include_bytes!("../../../assets/fonts/inter/Inter-Title.ttf"),
-    include_bytes!("../../../assets/fonts/source-code-pro/SourceCodePro-Regular.ttf"),
     include_bytes!("../../../assets/fonts/source-code-pro/SourceCodePro-Italic.ttf"),
     include_bytes!("../../../assets/fonts/source-code-pro/SourceCodePro-Bold.ttf"),
     include_bytes!("../../../assets/fonts/source-code-pro/SourceCodePro-BoldItalic.ttf"),
@@ -1531,45 +1534,54 @@ macro_rules! math_fonts {
 /// Fuentes de MathJax (Apache-2.0, ver `assets/fonts/mathjax/README.md`): el final de su familia, `mjx-tex-…`, y sus bytes.
 pub const MATH_FONTS: &[(&str, &[u8])] = math_fonts!("n" "so" "lo" "s3" "s4" "c");
 
-/// Registra las fuentes exactas extraídas de Obsidian en el `TextSystem` de GPUI.
+/// Registra las fuentes principales necesarias para el primer cuadro sin escanear `fontconfig`.
 pub fn load_fonts(cx: &mut App) -> LoadedFonts {
-    let faces: Vec<Cow<'static, [u8]>> = EMBEDDED_FONTS
+    let faces: Vec<Cow<'static, [u8]>> = CORE_FONTS
+        .iter()
+        .map(|bytes| Cow::Borrowed(*bytes))
+        .collect();
+
+    match cx.text_system().add_fonts(faces) {
+        Ok(()) => LoadedFonts {
+            interface_family: "Inter Variable".into(),
+            text_family: "Inter Variable".into(),
+            monospace_family: "Source Code Pro".into(),
+            loaded_faces: CORE_FONTS.len(),
+        },
+        Err(err) => {
+            eprintln!("Advertencia: no se pudieron registrar fuentes embebidas: {err:#}");
+            LoadedFonts {
+                interface_family: "sans-serif".into(),
+                text_family: "sans-serif".into(),
+                monospace_family: "monospace".into(),
+                loaded_faces: 0,
+            }
+        }
+    }
+}
+
+/// Registra los pesos secundarios y las fuentes de MathJax en un hilo de fondo,
+/// y resuelve la fuente monoespaciada preferida del sistema (`--font-monospace-default`).
+pub fn load_deferred_fonts(text_system: &gpui::TextSystem) -> Option<SharedString> {
+    let faces: Vec<Cow<'static, [u8]>> = DEFERRED_FONTS
         .iter()
         .chain(MATH_FONTS.iter().map(|(_, bytes)| bytes))
         .map(|bytes| Cow::Borrowed(*bytes))
         .collect();
-
-    let loaded_faces = match cx.text_system().add_fonts(faces) {
-        Ok(()) => EMBEDDED_FONTS.len(),
-        Err(err) => {
-            eprintln!("Advertencia: no se pudieron registrar fuentes embebidas: {err:#}");
-            0
-        }
-    };
-
-    let available = cx.text_system().all_font_names();
-    let ui_family: SharedString = if available.iter().any(|name| name == "Inter Variable") {
-        "Inter Variable".into()
-    } else if available.iter().any(|name| name == "Inter") {
-        "Inter".into()
-    } else {
-        "sans-serif".into()
-    };
+    if let Err(err) = text_system.add_fonts(faces) {
+        eprintln!("Advertencia: no se pudieron registrar fuentes diferidas: {err:#}");
+    }
 
     // The order of `--font-monospace-default`: the fonts of the system go before the one that comes with the app.
+    let available = text_system.all_font_names();
     let preferred = [
         "SFMono-Regular", "Cascadia Mono", "Roboto Mono", "DejaVu Sans Mono", "Liberation Mono", "Menlo", "Monaco", "Consolas",
         "Source Code Pro",
     ];
-    let known = preferred.into_iter().find(|font| available.iter().any(|name| name == font));
-    let mono_family: SharedString = known.unwrap_or("monospace").into();
-
-    LoadedFonts {
-        interface_family: ui_family.clone(),
-        text_family: ui_family,
-        monospace_family: mono_family,
-        loaded_faces,
-    }
+    preferred
+        .into_iter()
+        .find(|font| available.iter().any(|name| name == font))
+        .map(SharedString::from)
 }
 
 #[cfg(test)]

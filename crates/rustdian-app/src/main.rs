@@ -21,7 +21,7 @@ use gpui::{
     App, AppContext, Application, Bounds, TitlebarOptions, WindowBounds, WindowDecorations,
     WindowOptions, px, size,
 };
-use rustdian_theme::{RustdianAssets, load_fonts};
+use rustdian_theme::{RustdianAssets, load_deferred_fonts, load_fonts};
 
 use crate::{shell::AppShell, theme::AppTheme};
 
@@ -70,21 +70,40 @@ fn main() {
                 ..Default::default()
             };
 
-            match cx.open_window(options, |window, cx| cx.new(|cx| AppShell::new(window, cx))) {
+            let main_window = match cx.open_window(options, |window, cx| cx.new(|cx| AppShell::new(window, cx))) {
                 #[cfg(unix)]
                 Ok(window) if control => {
                     if let Err(error) = shell::control::serve(window, cx) {
                         eprintln!("No se pudo abrir el control externo: {error}");
                     }
+                    window
                 }
-                Ok(_) => {}
+                Ok(window) => window,
                 Err(err) => {
                     eprintln!("Error al abrir la ventana principal de rustdian: {err:#}");
                     cx.quit();
                     return;
                 }
-            }
+            };
 
             cx.activate(true);
+
+            // Load secondary font weights, MathJax faces, and fontconfig mono lookup off the UI thread.
+            let text_system = cx.text_system().clone();
+            cx.spawn(async move |cx| {
+                let mono = cx
+                    .background_executor()
+                    .spawn(async move { load_deferred_fonts(&text_system) })
+                    .await;
+                let _ = cx.update(|cx| {
+                    if let Some(mono) = mono {
+                        let _ = main_window.update(cx, |shell, _, cx| {
+                            shell.update_default_monospace_font(mono, cx);
+                        });
+                    }
+                    cx.refresh_windows();
+                });
+            })
+            .detach();
         });
 }

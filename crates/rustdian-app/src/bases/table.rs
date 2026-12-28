@@ -125,6 +125,10 @@ pub struct OpenBase {
 }
 
 impl OpenBase {
+    pub(in crate::shell) fn has_caret(&self) -> bool {
+        self.cell.is_some() || self.searching
+    }
+
     /// The properties that the view shows.
     pub(super) fn columns(&self) -> Vec<String> {
         let order = &self.base.views[self.view].order;

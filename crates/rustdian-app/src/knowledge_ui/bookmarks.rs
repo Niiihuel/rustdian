@@ -29,6 +29,10 @@ impl BookmarksUi {
         self.rename.is_some()
     }
 
+    pub(in crate::shell) fn editing(&self) -> bool {
+        self.editor.is_some() || self.rename.is_some()
+    }
+
     fn place_of(&self, id: &str) -> Option<Place> {
         place_of(&self.all, id)
     }
