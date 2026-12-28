@@ -1,0 +1,104 @@
+<div align="center">
+
+<img src="assets/images/rustdian.svg" alt="" width="88" height="88">
+
+# Rustdian
+
+**Tus notas Markdown, sus enlaces y sus archivos en una aplicación nativa hecha con Rust y GPUI.**
+
+[![Build](https://img.shields.io/github/actions/workflow/status/Niiihuel/rustdian/build.yml?branch=main&label=build)](https://github.com/Niiihuel/rustdian/actions/workflows/build.yml)
+[![Version](https://img.shields.io/badge/version-0.1.0-0088ff)](Cargo.toml)
+[![Rust 2024](https://img.shields.io/badge/Rust-2024-0088ff?logo=rust&logoColor=white)](Cargo.toml)
+[![GPUI](https://img.shields.io/badge/GPUI-0.2.2-8566eb)](https://www.gpui.rs/)
+[![Linux](https://img.shields.io/badge/platform-Linux-6155f5?logo=linux&logoColor=white)](#compilar-en-linux)
+[![Apache 2.0](https://img.shields.io/github/license/Niiihuel/rustdian?color=34c759)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/Niiihuel/rustdian?style=flat&logo=github&color=ffcc00)](https://github.com/Niiihuel/rustdian/stargazers)
+[![Sponsor](https://img.shields.io/badge/sponsor-%E2%9D%A4-ff2d55?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Niiihuel)
+
+**[Ver el video](docs/media/rustdian.mp4) · [Probar la bóveda](#probar-atlas-austral) · [Comparar con Obsidian](#obsidian-y-rustdian) · [English](README.md)**
+
+![Rustdian en tema oscuro con una bitácora del cielo de invierno, el explorador de archivos y los enlaces entrantes](docs/media/workspace.png)
+
+</div>
+
+**Rustdian** abre una carpeta de archivos Markdown como bóveda. Escribí una nota, conectala con otras usando `[[enlaces]]` y seguí las conexiones en el grafo. También podés organizar esas notas en un lienzo o verlas como filas de una tabla.
+
+La interfaz está en español. Es una versión temprana de escritorio. **Usá una copia de tu bóveda** para probar ediciones, cambios de nombre y movimientos de archivos.
+
+## Recorrido de 42 segundos
+
+[![Ver Rustdian resaltar conexiones, mover una tarjeta en el lienzo y actualizar una nota desde una tabla](docs/media/tour.webp)](docs/media/rustdian.mp4)
+
+**[Video completo · MP4 · 1360 × 860](docs/media/rustdian.mp4)** · [Descargar](https://raw.githubusercontent.com/Niiihuel/rustdian/main/docs/media/rustdian.mp4) · [Capítulos y método de captura](docs/media/README.md)
+
+El recorrido empieza con un enlace a *Omega Centauri*. Después de buscar otra observación, se agrega un enlace con el autocompletado. En el segundo 28, al marcar *Dibujado* en el catálogo se actualiza la propiedad en el archivo Markdown.
+
+## Dentro de una bóveda
+
+| [Búsqueda y autocompletado](docs/media/search.png) | [Grafo y grupos de colores](docs/media/graph.png) |
+| :---: | :---: |
+| [![Búsqueda de binoculares y sugerencia para enlazar Omega Centauri](docs/media/search.png)](docs/media/search.png) | [![Grafo de 29 notas agrupadas por carpeta y color](docs/media/graph.png)](docs/media/graph.png) |
+| **[Canvas](docs/media/canvas.png)** | **[Bases](docs/media/catalog.png)** |
+| [![Plan de observación en tema claro con tarjetas, flechas y una ilustración del observatorio](docs/media/canvas.png)](docs/media/canvas.png) | [![Catálogo de objetos con tipo, instrumento, fecha y casilla de verificación](docs/media/catalog.png)](docs/media/catalog.png) |
+
+- **Edición** con vista previa en vivo, código fuente, lectura, plegado de secciones, tablas, fórmulas y varios cursores.
+- **Navegación** por búsqueda en toda la bóveda, enlaces entrantes, etiquetas, marcadores, selector rápido y grafos locales o globales.
+- **Lienzos y Bases** para conectar tarjetas, filtrar y ordenar notas, evaluar fórmulas y editar propiedades desde una tabla.
+- **Adjuntos** para ver imágenes y PDF o reproducir audio y video junto a las notas.
+
+## Compilar en Linux
+
+Necesitás Rust estable reciente, herramientas de compilación de C/C++, `pkg-config`, un controlador Vulkan y los paquetes de desarrollo de libmpv, XKB, XCB y Wayland. El [flujo de compilación](.github/workflows/build.yml) incluye los paquetes para Ubuntu. La plataforma probada es Linux x86-64.
+
+```sh
+git clone git@github.com:Niiihuel/rustdian.git
+cd rustdian
+cargo run --release --locked -p rustdian-app
+```
+
+El binario incluye las fuentes y los íconos. Para el reproductor usa la libmpv del sistema. Ejecutá `cargo test --workspace --locked` para probar los cinco paquetes del proyecto.
+
+## Probar Atlas austral
+
+[Atlas austral](examples/Atlas%20austral) es una bitácora ficticia de observación en las sierras de Córdoba, Argentina. Incluye 29 notas, un lienzo, un catálogo y una ilustración.
+
+1. Copiá la carpeta de ejemplo a una ubicación donde puedas editarla.
+2. Elegí **Abrir una carpeta como bóveda**, seleccioná la copia y abrí **Cielo de invierno**. Alterná entre edición y lectura con **Ctrl E**.
+3. Seguí el enlace a **Omega Centauri**. Buscá `binoculares` con **Ctrl Shift F** y explorá el grafo con **Ctrl G**.
+4. Mové una tarjeta en **Plan de observación** o cambiá una propiedad desde **Catálogo**. Con **Ctrl O** podés volver a cualquier nota.
+
+## Obsidian y Rustdian
+
+En el mismo equipo con Linux, Rustdian tiene un archivo de aplicación más grande y sus bibliotecas enlazadas ocupan más espacio. Obsidian también necesita una instalación separada de Electron.
+
+| Tamaño lógico de los archivos | Obsidian 1.16.2 | Rustdian 0.1.0 |
+| --- | ---: | ---: |
+| Archivos de la aplicación | 24,66 MiB | 50,00 MiB |
+| Aplicación con entorno de ejecución | 362,57 MiB | 50,00 MiB |
+| Bibliotecas enlazadas adicionales | 109,54 MiB | 243,51 MiB |
+| **Aplicación, entorno y bibliotecas** | **472,11 MiB** | **293,51 MiB** |
+
+Algunos archivos compartidos pueden estar instalados de antemano. Las cifras miden el tamaño de archivos en este equipo. No indican espacio adicional en otra máquina, uso de RAM ni tiempo de arranque.
+
+**Las pruebas de comportamiento** usan una referencia anterior de Obsidian 1.15.1. Rustdian coincidió en los **588 resultados** registrados de fórmulas de Bases. Ambas aplicaciones contaron 24 palabras, 151 caracteres, cinco propiedades y un enlace entrante en la misma nota. Las [mediciones y capturas](docs/parity/README.md) incluyen los comandos, los datos de prueba y sus límites.
+
+### Límites actuales
+
+Las tarjetas web del lienzo muestran su dirección. Bases abre los mapas y tableros Kanban como tablas. El selector de color del grafo todavía no tiene cuentagotas de pantalla. Falta comprobar a mano el traslado de una bóveda completa. Las [especificaciones](docs/specs) describen el comportamiento de referencia y las diferencias pendientes.
+
+## Apoyar el proyecto
+
+Si Rustdian te sirve, podés [dejar una estrella](https://github.com/Niiihuel/rustdian/stargazers) o [apoyar el desarrollo](https://github.com/sponsors/Niiihuel).
+
+## Historial de estrellas
+
+<a href="https://www.star-history.com/?repos=Niiihuel%2Frustdian&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Niiihuel%2Frustdian&type=date&legend=top-left&theme=dark">
+    <img alt="Evolución de las estrellas de Rustdian" src="https://api.star-history.com/chart?repos=Niiihuel%2Frustdian&type=date&legend=top-left" width="640">
+  </picture>
+</a>
+
+## Licencia
+
+Rustdian es un proyecto independiente bajo la [licencia Apache 2.0](LICENSE). Los [créditos](THIRD_PARTY_NOTICES.md) detallan las licencias de las fuentes, los íconos y otros componentes. Rustdian no está afiliado a Obsidian.

@@ -1,0 +1,19 @@
+/target
+**/*.rs.bk
+*.pdb
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local project notes, assistant configuration and capture experiments.
+/.atl/
+/.mcp.json
+/AGENTS.md
+/odd/
+/[0-9]*-[0-9]*.png
+
+# Keep local state out of the sample vault.
+/examples/*/.trash/
+/examples/*/.obsidian/*
+!/examples/*/.obsidian/graph.json

@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {"id":"image","type":"file","file":"Imágenes/Las sierras.png","x":-286,"y":-92,"width":572,"height":192},
+    {"id":"meeting","type":"text","text":"## Antes de salir\n\nRevisar la [[Lista de equipo]] y cargar la cámara.","x":-446,"y":-306,"width":256,"height":144,"color":"#f7ae64"},
+    {"id":"sunset","type":"text","text":"## 18.30 · Llegada\n\nCaminar hasta la curva de [[Bosque Alegre]].","x":-127,"y":-306,"width":254,"height":144,"color":"#b095fc"},
+    {"id":"dark","type":"text","text":"## 20.00 · Cielo sur\n\nBuscar la [[Cruz del Sur]] y el [[Saco de Carbón]].","x":190,"y":-306,"width":256,"height":144,"color":"#6dbafb"},
+    {"id":"notes","type":"text","text":"## Dibujar\n\nReservar una página para [[Omega Centauri]].","x":-446,"y":170,"width":256,"height":144,"color":"#7cd5b6"},
+    {"id":"observe","type":"text","text":"## Fotografiar\n\nApuntar a la [[Vía Láctea]] desde la loma.","x":-127,"y":170,"width":254,"height":144,"color":"#7cd5b6"},
+    {"id":"save","type":"text","text":"## Cerrar la noche\n\nPasar las notas a [[Cielo de invierno]].","x":190,"y":170,"width":256,"height":144,"color":"#b095fc"}
+  ],
+  "edges": [
+    {"id":"one","fromNode":"meeting","fromSide":"right","toNode":"sunset","toSide":"left","color":"#f7ae64"},
+    {"id":"two","fromNode":"sunset","fromSide":"right","toNode":"dark","toSide":"left","color":"#b095fc"},
+    {"id":"three","fromNode":"dark","fromSide":"bottom","toNode":"image","toSide":"top","color":"#6dbafb"},
+    {"id":"four","fromNode":"image","fromSide":"bottom","toNode":"notes","toSide":"top","color":"#7cd5b6"},
+    {"id":"five","fromNode":"image","fromSide":"bottom","toNode":"observe","toSide":"top","color":"#7cd5b6"},
+    {"id":"six","fromNode":"observe","fromSide":"right","toNode":"save","toSide":"left","color":"#b095fc"}
+  ]
+}

@@ -1,0 +1,66 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/mpv",
+    "crates/rustdian-app",
+    "crates/rustdian-core",
+    "crates/rustdian-editor",
+    "crates/rustdian-theme",
+]
+default-members = ["crates/rustdian-app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+dirs = "5.0"
+gpui = "=0.2.2"
+hayro = "0.10"
+image = { version = "0.25", default-features = false }
+# GPUI 0.2.2's Linux transitive `xattr` crate requires `libc::ENOATTR`,
+# which was removed in newer `libc` versions.
+libc = "=0.2.183"
+notify = "8.2"
+nucleo-matcher = "0.3"
+petgraph = { version = "0.8", default-features = false, features = ["std"] }
+pulldown-cmark = "0.13"
+ropey = "1.6"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml_ng = "0.10"
+regex = "1"
+tempfile = "3.27"
+thiserror = "2.0"
+trash = "5.3"
+tree-sitter = "0.25"
+tree-sitter-css = "0.23"
+tree-sitter-html = "0.23"
+tree-sitter-javascript = "0.25"
+tree-sitter-json = "0.24"
+tree-sitter-md = "0.5"
+tree-sitter-python = "0.25"
+tree-sitter-rust = "0.24"
+tree-sitter-toml-ng = "0.7"
+tree-sitter-typescript = "0.23"
+ttf-parser = "0.25"
+
+mpv = { path = "crates/mpv" }
+rustdian-core = { path = "crates/rustdian-core" }
+rustdian-editor = { path = "crates/rustdian-editor" }
+rustdian-theme = { path = "crates/rustdian-theme" }
+
+[profile.dev]
+incremental = true
+
+[profile.dev.package."*"]
+opt-level = 1
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

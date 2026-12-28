@@ -1,0 +1,34 @@
+filters:
+  and:
+    - file.inFolder("Cielo")
+properties:
+  file.name:
+    displayName: Objeto
+views:
+  - type: table
+    name: Catálogo austral
+    order:
+      - file.name
+      - Tipo
+      - Instrumento
+      - Registro
+      - Dibujado
+    sort:
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 208
+      note.Tipo: 184
+      note.Instrumento: 155
+      note.Registro: 152
+  - type: cards
+    name: Fichas
+    order:
+      - file.name
+      - Tipo
+      - Instrumento
+  - type: list
+    name: Índice
+    order:
+      - file.name
+      - Registro

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Rustdian</title>
+  <defs>
+    <linearGradient id="cover" x1="0.18" y1="0" x2="0.76" y2="1">
+      <stop stop-color="#484292"/>
+      <stop offset="1" stop-color="#1c163f"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0.87" y2="1">
+      <stop stop-color="#e9e6ff"/>
+      <stop offset="1" stop-color="#9790ff"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#7654f9"/>
+      <stop offset="1" stop-color="#ccaaff"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="244" height="244" rx="61" fill="url(#cover)"/>
+  <rect x="7" y="7" width="242" height="242" rx="60" fill="none" stroke="#e1d7ff" stroke-opacity=".23" stroke-width="2"/>
+  <path d="M44 68Q44 58 54 60L104 73Q120 77 128 91V203Q119 191 104 187L52 174Q44 172 44 163Z" fill="url(#leaf)"/>
+  <path d="M212 68Q212 58 202 60L152 73Q136 77 128 91V203Q137 191 152 187L204 174Q212 172 212 163Z" fill="url(#page)"/>
+  <path d="M81 114 128 148 176 103" stroke="#33246f" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="81" cy="114" r="13" fill="#33246f"/>
+  <circle cx="128" cy="148" r="13" fill="#33246f"/>
+  <path d="M176 76C180 95 184 99 203 103C184 107 180 111 176 130C172 111 168 107 149 103C168 99 172 95 176 76Z" fill="#fff"/>
+</svg>

@@ -1,0 +1,218 @@
+toggle-bold	uno d¦os tres	uno **d¦os** tres
+toggle-bold	uno ‹dos› tres	uno **‹dos›** tres
+toggle-bold	uno ¦	uno **¦**
+toggle-bold	a ‹b\nc› d	a **‹b**\n**c›** d
+toggle-bold	uno **d¦os** tres	uno d¦os tres
+toggle-bold	uno **‹dos›** tres	uno ‹dos› tres
+toggle-bold	‹**dos**›	‹dos›
+toggle-bold	¦	**¦**
+toggle-italics	uno d¦os	uno *d¦os*
+toggle-italics	uno *d¦os*	uno d¦os
+toggle-italics	‹dos›	*‹dos›*
+toggle-strikethrough	d¦os	~~d¦os~~
+toggle-strikethrough	~~d¦os~~	d¦os
+toggle-highlight	d¦os	==d¦os==
+toggle-highlight	==d¦os==	d¦os
+toggle-code	d¦os	`d¦os`
+toggle-code	`d¦os`	d¦os
+toggle-code	‹a b›	`‹a b›`
+toggle-comments	a d¦os	a %%‹dos›%%
+toggle-comments	%%a d¦os%%	a d¦os
+toggle-comments	‹a b› c	%%‹a b›%% c
+toggle-comments	a\n‹b\nc›\nd	a\n%%‹b\nc›%%\nd
+toggle-inline-math	d¦os	$d¦os$
+toggle-inline-math	$d¦os$	d¦os
+toggle-bullet-list	un¦o	- un¦o
+toggle-bullet-list	- un¦o	un¦o
+toggle-bullet-list	\t1. un¦o	\t- un¦o
+toggle-bullet-list	‹a\nb›	- ‹a\n- b›
+toggle-bullet-list	- [ ] un¦o	- un¦o
+toggle-bullet-list	¦	- ¦
+toggle-bullet-list	# un¦o	- # un¦o
+toggle-numbered-list	un¦o	1. un¦o
+toggle-numbered-list	1. un¦o	un¦o
+toggle-numbered-list	‹a\nb\nc›	1. ‹a\n2. b\n3. c›
+toggle-numbered-list	- un¦o	1. un¦o
+toggle-numbered-list	- [x] un¦o	1. un¦o
+toggle-checklist-status	un¦o	- [ ] un¦o
+toggle-checklist-status	- un¦o	- [ ] un¦o
+toggle-checklist-status	- [ ] un¦o	- [x] un¦o
+toggle-checklist-status	- [x] un¦o	- [ ] un¦o
+toggle-checklist-status	‹- a\n- [ ] b›	‹- [ ] a\n- b›
+toggle-checklist-status	- [-] un¦o	- [ ] un¦o
+cycle-list-checklist	un¦o	- un¦o
+cycle-list-checklist	- un¦o	- [ ] un¦o
+cycle-list-checklist	- [ ] un¦o	- [x] un¦o
+cycle-list-checklist	- [x] un¦o	- un¦o
+toggle-blockquote	un¦o	> un¦o
+toggle-blockquote	> un¦o	un¦o
+toggle-blockquote	‹a\nb›	> ‹a\n> b›
+toggle-blockquote	‹> a\nb›	‹> a\n> b›
+set-heading-2	un¦o	## un¦o
+set-heading-2	# un¦o	## un¦o
+set-heading-2	## un¦o	## un¦o
+set-heading-2	- un¦o	## - un¦o
+set-heading-0	### un¦o	un¦o
+indent-list	- un¦o	- un¦o
+indent-list	un¦o	\tun¦o
+unindent-list	\t- un¦o	- un¦o
+unindent-list	- un¦o	- un¦o
+swap-line-up	a\nb¦b\nc	b¦b\na\nc
+swap-line-up	a¦\nb	a¦\nb
+swap-line-down	a¦a\nb	b\na¦a
+swap-line-down	a\nb¦	a\nb¦
+delete-paragraph	a\nb¦b\nc	a\nc¦
+delete-paragraph	a\n¦c	a¦
+delete-paragraph	‹a\nb›\nc	c¦
+insert-link	d¦os x	d[¦]()os x
+insert-link	‹dos› x	[dos](¦) x
+insert-link	¦	[¦]()
+insert-wikilink	d¦os	d[[¦]]os
+insert-wikilink	‹dos›	[[dos¦]]
+insert-wikilink	¦	[[¦]]
+insert-embed	d¦os	d![[¦]]os
+insert-embed	‹dos›	![[dos¦]]
+insert-tag	d¦os	d#¦os
+insert-tag	¦	#¦
+insert-callout	un¦o	> [!‹NOTE›]\n> uno
+insert-callout	‹a\nb›	> [!‹NOTE›]\n> a\n> b
+insert-callout	¦	\n> [!‹NOTE›] Title\n> Contents\n
+insert-codeblock	un¦o	```\nun¦o\n```
+insert-codeblock	‹a\nb›	```\n‹a\nb›\n```
+insert-codeblock	¦	```\n¦\n```
+insert-horizontal-rule	un¦o	un\n\n---\n¦o
+insert-horizontal-rule	¦	\n---\n¦
+insert-horizontal-rule	a\n¦\nb	a\n\n---\n¦\nb
+insert-mathblock	un¦o	$$\nun¦o\n$$
+insert-mathblock	¦	$$\n¦\n$$
+insert-footnote	un¦o	un[^1]¦o\n\n[^1]: \n
+insert-table	¦	\n|¦     |     |\n| --- | --- |\n|     |     |\n
+insert-table	un¦o	uno\n\n|¦     |     |\n| --- | --- |\n|     |     |\n
+clear-formatting	**d¦os** *b*	**d¦os** *b*
+clear-formatting	‹**dos** *b* ==c== `d` [[e]]›	‹dos b c d [[e]]›
+clear-formatting	# **d¦os**	# **d¦os**
+toggle-bold	a **uno d¦os tres** b	a uno d¦os tres b
+toggle-bold	**a** b¦b **c**	**a** **b¦b** **c**
+toggle-bold	‹uno ›dos	**‹uno›** dos
+toggle-bold	‹- a\n- b›	‹- **a**\n- **b›**
+toggle-bold	- ‹a›\n- b	- **‹a›**\n- b
+toggle-bold	***d¦os***	*d¦os*
+toggle-bold	*d¦os*	***d¦os***
+toggle-bold	__d¦os__	d¦os
+toggle-bold	‹**a** b›	**‹a b›**
+toggle-bold	**a ‹b› c**	a ‹b› c
+toggle-bold	‹**a**\nb›	**‹a**\n**b›**
+toggle-bold	**¦**	****¦****
+toggle-bold	d¦os,tres	**d¦os**,tres
+toggle-bold	¦dos	**¦dos**
+toggle-bold	dos¦	**dos**¦
+toggle-bold	‹a\n\nb›	**‹a**\n\n**b›**
+toggle-bold	‹# a›	‹# **a›**
+toggle-italics	**d¦os**	***d¦os***
+toggle-italics	***d¦os***	**d¦os**
+toggle-italics	_d¦os_	d¦os
+toggle-italics	‹a\nb›	*‹a*\n*b›*
+toggle-italics	**‹dos›**	***‹dos›***
+toggle-code	`a b¦ c`	a b¦ c
+toggle-code	‹a\nb›	`‹a`\n`b›`
+toggle-comments	¦	%%¦%%
+toggle-comments	‹a\nb›	%%‹a\nb›%%
+toggle-comments	%%‹dos›%%	‹dos›
+toggle-highlight-blue	d¦os	==🔵d¦os==
+toggle-highlight-blue	==🔵d¦os==	d¦os
+toggle-highlight-blue	==d¦os==	==🔵d¦os==
+toggle-highlight-blue	==🟡d¦os==	==🔵d¦os==
+toggle-highlight	==🔵d¦os==	d¦os
+toggle-bullet-list	‹- a\nb›	‹- a\n- b›
+toggle-bullet-list	‹1. a\n- b›	‹- a\n- b›
+toggle-bullet-list	‹a\n\nb›	- ‹a\n\n- b›
+toggle-bullet-list	‹- a\n- b›	‹a\nb›
+toggle-bullet-list	> un¦o	> - un¦o
+toggle-bullet-list	* un¦o	un¦o
+toggle-numbered-list	‹1. a\nb›	‹1. a\n2. b›
+toggle-numbered-list	‹- a\n- b›	‹1. a\n2. b›
+toggle-numbered-list	‹1. a\n2. b›	‹a\nb›
+toggle-numbered-list	1. x\nun¦o	1. x\n2. un¦o
+toggle-numbered-list	‹a\n\nb›	1. ‹a\n\n2. b›
+toggle-numbered-list	1. x\n\n¦	1. x\n\n2. ¦
+toggle-checklist-status	‹- [ ] a\n- [ ] b›	‹- [x] a\n- [x] b›
+toggle-checklist-status	‹- [x] a\n- [ ] b›	‹- [x] a\n- [x] b›
+toggle-checklist-status	‹a\nb›	- [ ] ‹a\n- [ ] b›
+toggle-checklist-status	‹- a\n- b›	‹- [ ] a\n- [ ] b›
+toggle-checklist-status	‹- [x] a\n- b›	‹- a\n- [ ] b›
+toggle-checklist-status	¦	- [ ] ¦
+toggle-checklist-status	1. un¦o	1. [ ] un¦o
+toggle-checklist-status	# un¦o	- [ ] # un¦o
+toggle-checklist-status	\t- un¦o	\t- [ ] un¦o
+toggle-checklist-status	‹- [x] a\n- [x] b›	‹- [ ] a\n- [ ] b›
+toggle-checklist-status	‹- [ ] a\n- b›	‹- a\n- [ ] b›
+cycle-list-checklist	‹a\nb›	- ‹a\n- b›
+cycle-list-checklist	‹- a\n- [ ] b›	‹- [ ] a\n- b›
+cycle-list-checklist	‹- [ ] a\n- b›	‹- a\n- [ ] b›
+cycle-list-checklist	1. un¦o	1. [ ] un¦o
+cycle-list-checklist	¦	- ¦
+cycle-list-checklist	\tun¦o	\t- un¦o
+toggle-blockquote	‹> a\n> b›	‹a\nb›
+toggle-blockquote	¦	> ¦
+toggle-blockquote	‹a\n\nb›	> ‹a\n> \n> b›
+toggle-blockquote	- un¦o	> - un¦o
+toggle-blockquote	>un¦o	un¦o
+toggle-blockquote	> > un¦o	> un¦o
+set-heading-1	‹a\nb›	# ‹a\n# b›
+set-heading-1	¦	# ¦
+set-heading-1	### ¦	# ¦
+set-heading-1	\tun¦o	\t# un¦o
+set-heading-1	#un¦o	# #un¦o
+set-heading-0	‹# a\n## b›	‹a\nb›
+set-heading-0	un¦o	un¦o
+indent-list	- a\n- b¦	- a\n\t- b¦
+indent-list	- a\n- ‹b\n- c›	- a\n\t- ‹b\n\t- c›
+indent-list	1. a\n2. b¦\n3. c	1. a\n\t1. b¦\n2. c
+indent-list	- a\n- b¦\n\t- c	- a\n\t- b¦\n\t\t- c
+indent-list	- a\n\t- b¦	- a\n\t- b¦
+indent-list	‹a\nb›	\t‹a\n\tb›
+indent-list	- [ ] a\n- [ ] b¦	- [ ] a\n\t- [ ] b¦
+indent-list	¦	\t¦
+unindent-list	- a\n\t- b¦\n\t- c	- a\n- b¦\n\t- c
+unindent-list	1. a\n\t1. b¦\n2. c	1. a\n2. b¦\n3. c
+unindent-list	    un¦o	un¦o
+unindent-list	- a\n\t- b¦\n\t\t- c	- a\n- b¦\n\t- c
+unindent-list	\tun¦o	un¦o
+swap-line-up	a\n‹b\nc›\nd	‹b\nc›\na\nd
+swap-line-up	1. a\n2. b¦	1. b¦\n2. a
+swap-line-down	‹a\nb›\nc	c\n‹a\nb›
+swap-line-down	1. a¦\n2. b	1. b\n2. a¦
+delete-paragraph	¦	¦
+delete-paragraph	abc¦\n	¦
+delete-paragraph	abc\nd¦	abc¦
+insert-link	‹https://a.b›	[https://a.b](¦)
+insert-link	‹a\nb›	[a\nb](¦)
+insert-wikilink	‹a b› c	[[a b¦]] c
+insert-tag	‹dos›	#¦dos
+insert-tag	a¦	a#¦
+insert-tag	a ¦	a #¦
+insert-callout	a\n¦\nb	a\n\n> [!‹NOTE›] Title\n> Contents\n\nb
+insert-callout	a\n\n¦	a\n\n\n> [!‹NOTE›] Title\n> Contents\n
+insert-callout	- un¦o	> [!‹NOTE›]\n> - uno
+insert-callout	a\n¦	a\n\n> [!‹NOTE›] Title\n> Contents\n
+insert-codeblock	a\n¦\nb	a\n```\n¦\n```\nb
+insert-codeblock	a ‹b› c	```\na ‹b› c\n```
+insert-codeblock	- un¦o	```\n- un¦o\n```
+insert-horizontal-rule	a\n\n¦\n\nb	a\n\n\n---\n¦\n\nb
+insert-horizontal-rule	a¦\nb	a\n\n---\n¦\nb
+insert-horizontal-rule	‹dos›	\n---\n¦
+insert-horizontal-rule	a\n¦	a\n\n---\n¦
+insert-mathblock	a\n¦\nb	a\n$$\n¦\n$$\nb
+insert-mathblock	‹a\nb›	$$\n‹a\nb›\n$$
+insert-mathblock	a ‹b› c	$$\na ‹b› c\n$$
+insert-table	a\n¦\nb	a\n\n|¦     |     |\n| --- | --- |\n|     |     |\n\nb
+insert-table	a\n\n¦\n\nb	a\n\n\n|¦     |     |\n| --- | --- |\n|     |     |\n\n\nb
+insert-table	a¦\n\nb	a\n\n|¦     |     |\n| --- | --- |\n|     |     |\n\n\nb
+insert-table	a\n¦	a\n\n|¦     |     |\n| --- | --- |\n|     |     |\n
+insert-footnote	a\n¦\nb	a\n[^1]¦\nb\n\n[^1]: \n
+insert-footnote	‹dos› x	[^1]¦dos x\n\n[^1]: \n
+clear-formatting	‹# a›	‹a›
+clear-formatting	‹- **a**\n> *b*›	‹a\nb›
+clear-formatting	‹[a](b) ~~c~~ %%d%% $e$ <u>f</u>›	‹ab c d e <u>f</u>›
+clear-formatting	‹***a*** _b_ __c__›	‹a b c›
+clear-formatting	**a ‹b› c**	**a ‹b› c**

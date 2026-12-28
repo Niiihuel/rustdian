@@ -1,0 +1,595 @@
+# What Obsidian 1.15.1 answers in the notes of the test: formula => kind «text».
+@uno
+num + 1 => Number «4»
+texto.lower() => String «hola mundo»
+file.tags => List «#cuerpo, #x, #y/z»
+fecha + '1M' => Date «2025-04-04»
+momento - fecha => Duration «10 horas»
+vinculo => Link «[[dos]]»
+nada => Null «null»
+vacio => Null «null»
+file.links => List «[[dos|dos]], [[dos|dos]], [[tres|tres]]»
+file.embeds => List «[[tres|tres]]»
+file.backlinks => List «»
+if(si, "s", "n") => String «s»
+lista.join("-") => String «a-b-3»
+1/0 => Number «Infinity»
+num.foo() => Error «Error: Imposible encontrar la función "foo" en el tipo Number»
+num + => Null «null»
+nofn(1) => Error «Error: Imposible encontrar la función  "nofn"»
+obj => Object «{"k":"1","j":"dos"}»
+obj.k => Number «1»
+obj["j"] => String «dos»
+lista[0] => String «a»
+lista[9] => Null «null»
+cita + 1 => String «121»
+texto + num => String «hola Mundo3»
+num + texto => String «3hola Mundo»
+num == "3" => Boolean «true»
+cita == 12 => Boolean «true»
+texto == "hola Mundo" => Boolean «true»
+num > 2 && si => Boolean «true»
+num > 2 || nada => Boolean «true»
+!nada => Null «null»
+-num => Number «-3»
+num % 2 => Number «1»
+2 + 3 * 4 => Number «14»
+(2+3)*4 => Number «20»
+fecha.year => Number «2025»
+fecha.month => Number «3»
+momento.hour => Number «10»
+fecha.format("DD/MM/YYYY") => String «04/03/2025»
+momento.date() => Date «2025-03-04»
+momento.time() => String «10:20:30»
+file.name => String «uno»
+file.basename => String «uno»
+file.path => String «zzB/uno.md»
+file.folder => String «zzB»
+file.ext => String «md»
+file => File «zzB/uno.md»
+note.num => Number «3»
+note["num"] => Number «3»
+/a/ => RegExp «/a/»
+/o/.matches(texto) => Boolean «true»
+texto.length => Number «10»
+lista.length => Number «3»
+'x' => String «x»
+true => Boolean «true»
+null => Null «null»
+1e3 => Null «null»
+1.50 => Number «1.5»
+0.1+0.2 => Number «0.30000000000000004»
+10000000 => Number «10000000»
+1234567.891 => Number «1234567.891»
+@uno
+texto.contains("Mundo") => Boolean «true»
+texto.contains("mundo") => Boolean «true»
+texto.containsAll("h","M") => Boolean «true»
+texto.containsAny("z","M") => Boolean «true»
+texto.startsWith("ho") => Boolean «true»
+texto.endsWith("do") => Boolean «true»
+texto.isEmpty() => Boolean «false»
+"".isEmpty() => Boolean «true»
+vacio.isEmpty() => Boolean «true»
+nada.isEmpty() => Boolean «true»
+texto.upper() => Error «Error: Imposible encontrar la función "upper" en el tipo String»
+texto.title() => String «Hola Mundo»
+"hOLA que TAL".title() => String «Hola Que Tal»
+"  a ".trim() => String «a»
+texto.reverse() => String «odnuM aloh»
+texto.slice(1,3) => String «ol»
+texto.slice(-3) => String «ndo»
+texto.split(" ") => List «hola, Mundo»
+texto.split("") => List «h, o, l, a,  , M, u, n, d, o»
+texto.split(/a|o/) => List «h, l,  Mund, »
+texto.split("a",1) => List «hol»
+texto.replace("o","0") => String «h0la Mund0»
+texto.replace(/o/g,"0") => String «h0la Mund0»
+texto.replace(/(h)(o)/,"$2$1") => String «ohla Mundo»
+texto.repeat(2) => String «hola Mundohola Mundo»
+texto.icontains("mundo") => Error «Error: Imposible encontrar la función "icontains" en el tipo String»
+texto.matches("o") => Error «Error: Imposible encontrar la función "matches" en el tipo String»
+texto.toString() => String «hola Mundo»
+num.toString() => String «3»
+num.abs() => Number «3»
+(-2.5).abs() => Number «2.5»
+(2.5).round() => Number «3»
+(-2.5).round() => Number «-2»
+(2.345).round(2) => Number «2.35»
+(2.1).ceil() => Number «3»
+(2.9).floor() => Number «2»
+(2.5).toFixed(2) => String «2.50»
+(2.345).toFixed(2) => String «2.35»
+num.isEmpty() => Boolean «false»
+lista.contains("a") => Boolean «true»
+lista.contains(3) => Boolean «true»
+lista.contains("3") => Boolean «true»
+lista.containsAll("a","b") => Boolean «true»
+lista.containsAny("z","b") => Boolean «true»
+lista.isEmpty() => Boolean «false»
+lista.reverse() => List «3, b, a»
+lista.sort() => List «3, a, b»
+[3,1,10,2].sort() => List «1, 2, 3, 10»
+["b","A","a"].sort() => List «A, a, b»
+lista.slice(1) => List «b, 3»
+[1,[2,3]].flat() => List «1, 2, 3»
+[1,2,1].unique() => List «1, 2»
+lista.map(value + 1) => List «a1, b1, 4»
+lista.filter(value != "a") => List «b, 3»
+[1,2,3].reduce(acc + value, 0) => Number «6»
+lista.map(index) => List «0, 1, 2»
+[1,2,3].sum() => Number «6»
+[1,2,3].average() => Error «Error: Imposible encontrar la función "average" en el tipo List»
+[1,2,3].mean() => Number «2»
+[1,2,3].min() => Number «1»
+[1,2,3].max() => Number «3»
+lista + 1 => Error «Error: Invalid operator between List and Number»
+lista.join() => Error «Error: Imposible llamar la función "join", argumentos insuficientes.»
+lista == lista => Boolean «true»
+[1,2] == [1,2] => Boolean «true»
+vinculo.asFile() => File «zzB/dos.md»
+vinculo.linksTo(file) => Boolean «false»
+vinculo == "[[dos]]" => Boolean «true»
+vinculo == link("dos") => Boolean «true»
+vinculo.asFile().properties.num => Number «10»
+vinculo.asFile().name => String «dos»
+vinculo.isEmpty() => Boolean «false»
+vinculo.toString() => String «[[dos]]»
+vinculo + "x" => String «[[dos]]x»
+vinculo.path => Error «Error: Imposible encontrar path en tipo Link»
+file.hasTag("x") => Boolean «true»
+file.hasTag("y") => Boolean «true»
+file.hasTag("#x") => Boolean «true»
+file.hasTag("cuerpo") => Boolean «true»
+file.hasTag("q","x") => Boolean «true»
+file.hasTag("X") => Boolean «true»
+file.hasLink("dos") => Boolean «true»
+file.hasLink("tres") => Boolean «true»
+file.hasLink(this) => Boolean «false»
+file.hasProperty("num") => Boolean «true»
+file.hasProperty("vacio") => Boolean «true»
+file.hasProperty("Num") => Boolean «false»
+file.inFolder("zzB") => Boolean «true»
+file.inFolder("zz") => Boolean «false»
+file.inFolder("") => Boolean «true»
+file.inFolder("/") => Boolean «true»
+file.asLink() => Link «[[zzB/uno.md]]»
+file.asLink("ver") => Link «[[zzB/uno.md|ver]]»
+file == this => Boolean «false»
+file.file => File «zzB/uno.md»
+file.aliases => Error «Error: Imposible encontrar aliases en tipo File»
+file.foo => Error «Error: Imposible encontrar foo en tipo File»
+obj.keys() => List «k, j»
+obj.values() => List «1, dos»
+obj.isEmpty() => Boolean «false»
+obj.nada => Null «null»
+file("dos") => File «zzB/dos.md»
+file("nada") => Null «null»
+file("zzB/dos.md").properties.texto => String «Árbol»
+@uno
+max(1,5,3) => Number «5»
+min(1,5,3) => Number «1»
+max(1,"5") => Error «Error: Error de tipo en "max", parámetro "inputs". Se esperaba Number, se proporcionó String.»
+max() => null
+number("12") => Number «12»
+number("a") => Error «Error: Unable to parse "a" as a number.»
+number(true) => Number «1»
+number(fecha) => Number «1741057200000»
+number("3,5") => Number «3»
+link("dos") => Link «[[dos]]»
+link("dos","ver") => Link «[[dos|ver]]»
+link("http://a.b") => URL «http://a.b»
+link("http://a.b","z") => URL «http://a.b»
+list(1) => List «1»
+list(lista) => List «a, b, 3»
+image("a.png") => Image «![[a.png]]»
+image(vinculo) => Image «![[zzB/dos.md]]»
+icon("star") => String «star»
+html("<b>a</b>") => HTML «<b>a</b>»
+escapeHTML("<b>") => String «&lt;b&gt;»
+date("2025-01-02") => Date «2025-01-02»
+date("2025-01-02 10:11:12") => Date «2025-01-02T10:11:12»
+date("nada") => Null «null»
+date("2025-1-2") => Null «null»
+date(fecha) => Date «2025-03-04»
+date(0) => Error «Error: Error de tipo en "date", parámetro "input". Se esperaba String, se proporcionó Number.»
+duration("1d") => Duration «un día»
+duration("1 day 2 hours") => Null «null»
+duration("nada") => Null «null»
+if(nada,1) => Null «null»
+if(vacio,1,2) => Number «2»
+if(0,1,2) => Number «2»
+if("",1,2) => Number «2»
+if([],1,2) => Number «2»
+fecha + "1d" => Date «2025-03-05»
+fecha - "1w" => Date «2025-02-25»
+fecha + "1y" => Date «2026-03-04»
+fecha + "2h" => Date «2025-03-04T02:00:00»
+fecha + "1m" => Date «2025-03-04T00:01:00»
+fecha + "1Q" => String «2025-03-041Q»
+fecha + "1 month" => Date «2025-04-04»
+fecha + "90s" => Date «2025-03-04T00:01:30»
+fecha + 1 => Error «Error: Invalid operator between Date and Number»
+momento - "30m" => Date «2025-03-04T09:50:30»
+(momento - fecha).hours => Number «10.341666666666667»
+(momento - fecha).days => Number «0.4309027777777778»
+(momento - fecha).minutes => Number «620.5»
+(momento - fecha).toString() => String «10 horas»
+fecha - date("2024-01-01") => Duration «un año»
+(fecha - date("2024-01-01")).days => Number «428»
+(fecha - date("2024-01-01")) / 86400000 => Duration «unos segundos»
+(fecha - momento) => Duration «10 horas»
+duration("1d") * 2 => Duration «2 días»
+duration("1d") + duration("2h") => Duration «un día»
+number(duration("1d")) => Error «Error: Unable to convert "Duration" to a number.»
+fecha > "2025-01-01" => Boolean «true»
+fecha > date("2025-01-01") => Boolean «true»
+fecha == "2025-03-04" => Boolean «true»
+fecha == date("2025-03-04") => Boolean «true»
+momento.minute => Number «20»
+momento.second => Number «30»
+momento.millisecond => Number «0»
+momento.day => Number «4»
+momento.weekday => Error «Error: Imposible encontrar weekday en tipo Date»
+momento.foo => Error «Error: Imposible encontrar foo en tipo Date»
+momento.format("dddd D [de] MMMM, HH:mm") => String «martes 4 de marzo, 10:20»
+fecha.format("L") => String «04/03/2025»
+fecha.isEmpty() => Boolean «false»
+fecha.date() == fecha => Boolean «true»
+nada + 1 => Null «null»
+nada + "a" => String «a»
+nada == null => Boolean «true»
+nada > 1 => Null «null»
+nada < 1 => Null «null»
+null == false => Boolean «false»
+nada.foo => Null «null»
+nada.foo() => Null «null»
+si + 1 => Error «Error: Invalid operator between Boolean and Number»
+si + "a" => String «truea»
+si == 1 => Boolean «true»
+si == "true" => Boolean «false»
+!si => Boolean «false»
+!0 => Boolean «true»
+!"" => Boolean «true»
+!texto => Boolean «false»
+texto > 1 => Boolean «false»
+texto < "z" => Boolean «true»
+"b" > "A" => Boolean «true»
+"a10" > "a9" => Boolean «false»
+"5" * 2 => Error «Error: Invalid operator between String and Number»
+"a" * 2 => Error «Error: Invalid operator between String and Number»
+"a" - 1 => Error «Error: Invalid operator between String and Number»
+lista > 1 => Boolean «false»
+num / 0 => Number «Infinity»
+0/0 => Number «NaN»
+5 % 0 => Number «NaN»
+2 - -1 => Number «3»
+2 ** 3 => Null «null»
+!si == false => Boolean «true»
+1 < 2 == true => Boolean «true»
+1 == 1 && 2 == 3 || true => Boolean «true»
+si ? 1 : 2 => Null «null»
+texto.length() => Error «Error: Imposible encontrar la función "length" en el tipo String»
+texto.lower => Error «Error: Imposible encontrar lower en tipo String»
+lista.map() => Error «Error: Imposible llamar la función "map", argumentos insuficientes.»
+texto.slice() => Error «Error: Imposible llamar la función "slice", argumentos insuficientes.»
+texto.repeat("a") => Error «Error: Error de tipo en "repeat", parámetro "count". Se esperaba Number, se proporcionó String.»
+texto.contains() => Error «Error: Imposible llamar la función "contains", argumentos insuficientes.»
+if() => Error «Error: Imposible llamar la función "if", argumentos insuficientes.»
+num.isType("number") => Boolean «true»
+texto.isType("string") => Boolean «true»
+lista.isType("list") => Boolean «true»
+fecha.isType("date") => Boolean «true»
+nada.isType("null") => Boolean «true»
+vinculo.isType("link") => Boolean «true»
+file.isType("file") => Boolean «true»
+num.isTruthy() => Boolean «true»
+"".isTruthy() => Boolean «false»
+nada.isTruthy() => Boolean «false»
+and(si, si) => Error «Error: Imposible encontrar la función  "and"»
+not(si) => Error «Error: Imposible encontrar la función  "not"»
+@uno
+(1.005).round(2) => Number «1»
+(1234.5).round(-2) => Number «1235»
+(1e21) => Null «null»
+1.0 => Number «1»
+0.1 => Number «0.1»
+"1" == 1 => Boolean «true»
+"a" == "A" => Boolean «false»
+texto == "HOLA mundo" => Boolean «false»
+lista == "a" => Boolean «false»
+fecha > momento => Boolean «false»
+fecha == momento => Boolean «true»
+momento > "2025-03-04" => Boolean «true»
+"2025-03-04" < fecha => Boolean «false»
+vinculo == "dos" => Boolean «true»
+vinculo == "[[zzB/dos]]" => Boolean «true»
+vinculo == file("dos") => Boolean «true»
+vinculo == file("dos").asLink() => Boolean «true»
+link("dos") == link("zzB/dos") => Boolean «true»
+file("dos") == vinculo => Boolean «true»
+num != 3 => Boolean «false»
+num >= 3 => Boolean «true»
+num <= 2 => Boolean «false»
+!(num > 2) => Boolean «false»
+num == 3 || nofn() => Boolean «true»
+num == 4 && nofn() => Boolean «false»
+if(true, 1, nofn()) => Number «1»
+lista.map(lista) => List «a, b, 3, a, b, 3, a, b, 3»
+[1,"a",true,null] => List «1, a, true, null»
+[1,2 => Null «null»
+{a:1} => Null «null»
+[] => List «»
+"" => String «»
+"it's" => String «it's»
+'a"b' => String «a"b»
+num.toFixed(0) => String «3»
+(0.5).toFixed(0) => String «1»
+(1.45).toFixed(1) => String «1.4»
+[2,"10",1].sort() => List «1, 2, 10»
+[true,1,"a",null].sort() => List «1, a, null, true»
+[fecha, date("2020-01-01")].sort() => List «2020-01-01, 2025-03-04»
+lista.unique() => List «3, a, b»
+["a","A"].unique() => List «a, A»
+[1,"1"].unique() => List «1, 1»
+["a","b"].contains("A") => Boolean «false»
+"x".containsAny() => Boolean «false»
+"Árbol" < "b" => Boolean «false»
+"Ñ" > "n" => Boolean «true»
+"árbol" == "arbol" => Boolean «false»
+texto[0] => String «h»
+texto["length"] => Error «Error: String index must be an integer. Got String»
+num[0] => Error «Error: Imposible acceder al índice 0 de un valor que no es un arreglo»
+obj.k + 1 => Number «2»
+note.nada => Null «null»
+note.nada.foo => Null «null»
+fecha.date => Error «Error: Imposible encontrar date en tipo Date»
+momento.time => Error «Error: Imposible encontrar time en tipo Date»
+momento.time().length => Number «8»
+duration("PT2H") => Duration «2 horas»
+duration("1 week") => Duration «7 días»
+duration("2 horas") => Null «null»
+duration("1.5h") => Null «null»
+duration("-1d") => Duration «un día»
+duration("45m") => Duration «una hora»
+duration("44s") => Duration «unos segundos»
+duration("45s") => Duration «un minuto»
+duration("89m") => Duration «una hora»
+duration("90m") => Duration «2 horas»
+duration("21h") => Duration «21 horas»
+duration("22h") => Duration «un día»
+duration("35h") => Duration «un día»
+duration("36h") => Duration «2 días»
+duration("25d") => Duration «25 días»
+duration("26d") => Duration «un mes»
+duration("45d") => Duration «un mes»
+duration("46d") => Duration «2 meses»
+duration("319d") => Duration «10 meses»
+duration("320d") => Duration «un año»
+duration("547d") => Duration «un año»
+duration("548d") => Duration «2 años»
+duration("3w") => Duration «21 días»
+duration("0s") => Duration «unos segundos»
+duration("1d").hours => Number «24»
+duration("1d").milliseconds => Number «86400000»
+duration("1d").months => Number «0.03333333333333333»
+duration("1d").years => Number «0.002777777777777778»
+duration("1d").weeks => Number «0.14285714285714285»
+duration("1d") > duration("2h") => Boolean «true»
+duration("1d") == duration("24h") => Boolean «true»
+duration("1d") == "1d" => Boolean «true»
+date("2020-01-31") + "1M" => Date «2020-03-02»
+fecha + duration("1d") => Date «2025-03-05»
+"1d" + fecha => String «1d2025-03-04»
+num.nada => Error «Error: Imposible encontrar nada en tipo Number»
+si.foo => Error «Error: Imposible encontrar foo en tipo Boolean»
+si.toString() => String «true»
+file.name.length => Number «3»
+file.name + "." + file.ext => String «uno.md»
+file.folder == "zzB" => Boolean «true»
+file.tags.contains("x") => Boolean «true»
+file.tags.contains("#x") => Boolean «true»
+tags => List «#x, #y/z»
+tags.contains("x") => Boolean «true»
+tags.contains("#x") => Boolean «true»
+aliases => List «Primero»
+file.links.contains("dos") => Boolean «true»
+file.links.contains(link("dos")) => Boolean «true»
+file.links.length => Number «3»
+tags[0] => String «#x»
+html("a") + "b" => String «ab»
+image("a.png") == "a.png" => Boolean «true»
+"a,b".split(",").length => Number «2»
+  num  +  1 // hola => Null «null»
+num /* x */ + 1 => Null «null»
+num; => Null «null»
+num num => Null «null»
+(num => Null «null»
+num) => Null «null»
+"abc => Null «null»
+num = 3 => Null «null»
+num === 3 => Null «null»
+num & 1 => Null «null»
+si and si => Null «null»
+not si => Null «null»
+!si || si => Boolean «true»
+- - num => Number «3»
++num => Null «null»
++"5" => Null «null»
+-texto => Error «Error: Unable to negate hola Mundo»
+-fecha => Error «Error: Unable to negate 2025-03-04»
+.5 => Number «0.5»
+5. => Number «5»
+0x10 => Null «null»
+1_000 => Null «null»
+num.round().toString().length => Number «1»
+"a".repeat(3).split("").join("+") => String «a+a+a»
+lista.map(value.toString().length) => List «1, 1, 1»
+lista.filter(index > 0).map(value) => List «b, 3»
+[[1,2],[3]].map(value.length) => List «2, 1»
+[1,2,3].map(value * num) => List «3, 6, 9»
+[1,2,3].reduce(if(acc == null, value, acc + value), null) => Number «6»
+[1,2,3].reduce(acc + value) => Error «Error: Imposible llamar la función "reduce", argumentos insuficientes.»
+value => Null «null»
+acc => Null «null»
+index => Null «null»
+@uno
+nada || 1 => Boolean «true»
+nada && 1 => Boolean «false»
+1 || 0 => Boolean «true»
+texto && num => Boolean «true»
+num && texto => Boolean «true»
+0 && 1 => Boolean «false»
+!lista => Boolean «false»
+texto.startsWith("HO") => Boolean «false»
+texto.endsWith("DO") => Boolean «false»
+texto.containsAll("HOLA") => Boolean «true»
+file.inFolder("ZZB") => Boolean «false»
+momento > fecha => Boolean «true»
+momento >= fecha => Boolean «true»
+fecha >= momento => Boolean «false»
+fecha + "1D" => String «2025-03-041D»
+fecha + "1 days" => Date «2025-03-05»
+fecha + "1 d" => Date «2025-03-05»
+fecha + "1mo" => String «2025-03-041mo»
+fecha + "1w 1d" => String «2025-03-041w 1d»
+duration("1s").seconds => Number «1»
+link("dos").asFile().folder => String «zzB»
+file.folder.length => Number «3»
+"élan vital".title() => String «Élan Vital»
+"o'neil-smith".title() => String «O'neil-smith»
+lista.contains() => Error «Error: Imposible llamar la función "contains", argumentos insuficientes.»
+lista.join(1) => Error «Error: Error de tipo en "join", parámetro "separator". Se esperaba String, se proporcionó Number.»
+[1,2].join(", ") => String «1, 2»
+[[1,2],[3]].join("|") => String «1, 2|3»
+"a".foo => Error «Error: Imposible encontrar foo en tipo String»
+file.foo() => Error «Error: Imposible encontrar la función "foo" en el tipo File»
+fecha.foo() => Error «Error: Imposible encontrar la función "foo" en el tipo Date»
+vinculo.foo() => Error «Error: Imposible encontrar la función "foo" en el tipo Link»
+obj.foo() => Error «Error: Imposible encontrar la función "foo" en el tipo Object»
+lista.foo => Error «Error: Imposible encontrar foo en tipo List»
+true.toString() => String «true»
+null.toString() => String «null»
+[1.5,2].sum() => Number «3.5»
+list("a") => List «a»
+"1" + 1 => String «11»
+1 + "1" => String «11»
+1 == "1" => Boolean «true»
+file.links.unique() => List «[[dos|dos]], [[tres|tres]]»
+vinculo.asFile().links => List «»
+texto.replace("h") => Error «Error: Imposible llamar la función "replace", argumentos insuficientes.»
+number("") => Error «Error: Unable to parse "" as a number.»
+number(" 7 ") => Number «7»
+number("-2.5e2") => Number «-250»
+date("2025-03-04T10:20:30-03:00") => Date «2025-03-04T10:20:30»
+momento.format() => Error «Error: Imposible llamar la función "format", argumentos insuficientes.»
+"a" == null => Boolean «false»
+fecha == null => Boolean «false»
+fecha < null => Null «null»
+fecha == 5 => Boolean «false»
+fecha + null => Null «null»
+null + fecha => Null «null»
+texto + null => String «hola Mundo»
+[1] + null => Null «null»
+if("a","b") => String «b»
+vinculo.asFile().file.name => String «dos»
+@tipos
+a => Date «2025-03-04»
+b => Date «2025-03-04T10:20:00»
+d => String «[[dos]] y»
+e => Link «[[dos|ver]]»
+f => String «[ver](dos.md)»
+g => URL «http://a.b/c»
+h => String «[x](http://a.b)»
+i => String «12:30»
+j => String «#tag»
+k => Number «2025»
+l => List «[[dos]], 2025-01-01, 2»
+m => String «yes»
+n => Null «null»
+o => String «»
+p => List «1, 2, 3»
+q => Number «1»
+r => Number «-5»
+s => Date «2025-03-04T07:20:30»
+t => Link «[[no existe]]»
+u => Link «[[dos#Sec|x]]»
+v => String «www.a.b»
+w => String «  esp »
+note["x y"] => Number «7»
+mayus => Number «1»
+Mayus => Number «1»
+tags => List «#suelto»
+cssclasses => String «c1, c2»
+aliases => String «uno, dos»
+z => String «a@b.c»
+nofn() + 1 => Error «Error: Imposible encontrar la función  "nofn"»
+[nofn()] => Error «Error: Imposible encontrar la función  "nofn"»
+if(nofn(),1,2) => Error «Error: Imposible encontrar la función  "nofn"»
+nofn() == 1 => Error «Error: Imposible encontrar la función  "nofn"»
+!nofn() => Error «Error: Imposible encontrar la función  "nofn"»
+nofn() || 1 => Error «Error: Imposible encontrar la función  "nofn"»
+nofn().foo => Error «Error: Imposible encontrar la función  "nofn"»
+texto.foo.bar => Null «null»
+file.hasProperty("x y") => Boolean «true»
+file.hasTag("suelto") => Boolean «true»
+t.asFile() => Null «null»
+e.asFile() => File «zzB/dos.md»
+e.toString() => String «[[dos|ver]]»
+l.contains(link("dos")) => Boolean «true»
+l.contains("dos") => Boolean «true»
+e == link("dos") => Boolean «true»
+o == null => Boolean «false»
+o == nada => Boolean «false»
+n == "" => Boolean «false»
+!o => Boolean «true»
+k + 1 => Number «2026»
+a.year + k => Number «4050»
+-[1] => Error «Error: Unable to negate 1»
+link("dos").linksTo(file("dos")) => Boolean «true»
+link(file("dos")) => Link «[[zzB/dos.md]]»
+link(file) => Link «[[zzB/tipos.md]]»
+list(nada) => Null «null»
+number(nada) => Null «null»
+date(nada) => Null «null»
+date("2025-03-04T10:20") => Date «2025-03-04T10:20:00»
+date("10:20") => Null «null»
+max(1,nada) => Null «null»
+"a" + 1.50 => String «a1.5»
+"a" + [1,2] => String «a1, 2»
+"a" + true => String «atrue»
+"a" + 0.1 => String «a0.1»
+"a" + link("dos") => String «a[[dos]]»
+1 + true => Error «Error: Invalid operator between Number and Boolean»
+[2,1] + [3] => List «2, 1, 3»
+obj + 1 => Null «null»
+date("2025-03-04") - 1 => Error «Error: Invalid operator between Date and Number»
+5 - "1d" => Error «Error: Invalid operator between Number and String»
+5 + "1d" => String «51d»
+duration("1d") + 5 => Error «Error: Invalid operator between Duration and Number»
+duration("1d") + "1d" => String «un día1d»
+"1d" - "1h" => Error «Error: Invalid operator between String and String»
+a + "1d" + "1h" => Date «2025-03-05T01:00:00»
+momento => Null «null»
+file.name.contains("TIP") => Boolean «true»
+("a") => String «a»
+"é".length => Number «1»
+"👍".length => Number «2»
+"a b".split(/\s/) => List «a, b»
+/A/i.matches("xax") => Boolean «true»
+/a(/ => Null «null»
+"a.b".replace(".","-") => String «a-b»
+"aa".replace("a","$&$&") => String «$&$&$&$&»
+[1,2,3].slice(-2,-1) => List «2»
+[1,2,3][-1] => Number «3»
+[1,2,3][1.5] => Null «null»
+"abc"[-1] => String «»
+num => Null «null»
+[[2,1],[1,5]].sort() => List «1, 5, 2, 1»
+[-1,-5,3].sort() => List «-5, -1, 3»
+[nada,2].sum() => Number «2»
+["a",2].sum() => Number «2»
+[].sum() => Null «null»
+[].mean() => Null «null»
+[].max() => Null «null»
+[1,"a"].max() => Number «1»

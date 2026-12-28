@@ -1,0 +1,13 @@
+{
+  "colorGroups": [
+    { "query": "path:Cielo/", "color": { "a": 1, "rgb": 10849023 } },
+    { "query": "path:Equipo/", "color": { "a": 1, "rgb": 5820347 } },
+    { "query": "path:Lugares/", "color": { "a": 1, "rgb": 16755294 } },
+    { "query": "path:Salidas/", "color": { "a": 1, "rgb": 16744099 } }
+  ],
+  "nodeSizeMultiplier": 1.3,
+  "lineSizeMultiplier": 1.4,
+  "scale": 0.98,
+  "showOrphans": true,
+  "close": true
+}

@@ -1,0 +1,9 @@
+[package]
+name = "mpv"
+description = "The part of libmpv that rustdian uses, behind a safe interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# No crates, only the libmpv of the system.
