@@ -103,7 +103,8 @@ Algunos archivos compartidos pueden estar instalados de antemano, por lo que est
 
 ### Límites actuales
 
-Las tarjetas web del lienzo muestran su dirección. Bases abre los mapas y tableros Kanban como tablas. El selector de color del grafo todavía no tiene cuentagotas de pantalla. Falta comprobar a mano el traslado de una bóveda completa. Las [especificaciones](docs/specs) describen el comportamiento de referencia y las diferencias pendientes.
+- **Sin sistema ni ecosistema de plugins todavía:** el soporte para plugins de la comunidad y su ecosistema aún no existe y no se desarrollará hasta terminar primero todas las funciones y complementos oficiales equivalentes a Obsidian (alrededor de 29–30 módulos integrados).
+- **Vistas y detalles pendientes:** las tarjetas web del lienzo muestran su dirección; Bases abre los mapas y tableros Kanban como tablas; el selector de color del grafo todavía no tiene cuentagotas de pantalla; falta comprobar a mano el traslado de una bóveda completa. Las [especificaciones](docs/specs) describen el comportamiento de referencia y las diferencias pendientes.
 
 ## Contribuir
 

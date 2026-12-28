@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Rustdian
+Comment=A native Markdown workspace for local notes built in Rust and GPUI
+Exec=rustdian %U
+Icon=rustdian
+Terminal=false
+Categories=Office;Utility;TextEditor;
+Keywords=markdown;notes;knowledge;vault;graph;canvas;
+StartupWMClass=rustdian

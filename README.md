@@ -103,7 +103,8 @@ Shared files can already be installed, so disk totals do not predict incremental
 
 ### Current limits
 
-Canvas web cards show their URL. Map and Kanban views in Bases fall back to a table. The graph color picker lacks a screen eyedropper. Moving a whole vault still needs manual verification. The [design notes](docs/specs) document the reference behavior and remaining differences.
+- **No community plugin system yet:** Third-party plugins and the plugin ecosystem are not implemented and will not be started until Rustdian completes all official built-in features and core plugins matching Obsidian (roughly 29–30 core modules).
+- **Incomplete views and details:** Canvas web cards show their URL. Map and Kanban views in Bases fall back to a table. The graph color picker lacks a screen eyedropper. Moving a whole vault still needs manual verification. The [design notes](docs/specs) document the reference behavior and remaining differences.
 
 ## Contributing
 
